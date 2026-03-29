@@ -1,0 +1,39 @@
+title: Aileen Koneko
+description: Independent ML researcher. Control theory, embodied AI, efficient architectures.
+url: "https://aileenkoneko.github.io"
+baseurl: ""
+
+theme: minima
+minima:
+  skin: dark
+
+author:
+  name: Aileen Koneko
+  email: "aileen.koneko@protonmail.com"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+
+collections:
+  posts:
+    output: true
+    permalink: /blog/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
