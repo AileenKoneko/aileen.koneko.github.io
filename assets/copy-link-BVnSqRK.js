@@ -1,0 +1,1 @@
+(function(){var e=document.querySelector(".share-btn--copy");if(!e)return;e.addEventListener("click",function(){var t=e.getAttribute("data-url"),n=e.getAttribute("data-label"),s=e.getAttribute("data-copied");navigator.clipboard.writeText(t).then(function(){e.textContent=s,setTimeout(function(){e.textContent=n},1500)})})})()

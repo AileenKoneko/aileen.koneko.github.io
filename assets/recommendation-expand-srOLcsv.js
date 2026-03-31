@@ -1,0 +1,1 @@
+document.querySelectorAll(".recommendation-expand").forEach(function(e){e.addEventListener("click",function(){var t=e.nextElementSibling,n=t.hidden;t.hidden=!n,e.textContent=n?e.dataset.collapse:e.dataset.expand})})
