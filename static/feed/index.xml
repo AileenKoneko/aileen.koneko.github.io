@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Aileen Koneko</title>
+        <link>https://aileenkoneko.github.io/</link>
+        <description>Writing about AI, machine learning, and ideas from the edges of the field.</description>
+        <language>en</language>
+        <atom:link href="https://aileenkoneko.github.io/feed/" rel="self" type="application/rss+xml"/>
+                <lastBuildDate>Wed, 25 Mar 2026 00:00:00 +0000</lastBuildDate>
+                        <item>
+            <title><![CDATA[Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language]]></title>
+            <link>https://aileenkoneko.github.io/blog/fixing-ai-companions/</link>
+            <guid isPermaLink="true">https://aileenkoneko.github.io/blog/fixing-ai-companions/</guid>
+                        <pubDate>Wed, 25 Mar 2026 00:00:00 +0000</pubDate>
+                        <description><![CDATA[TL;DR: Tried to fix AI companions → built 17K param agent with homeostatic drives (URO) → needed better sequences → built K-operators → realized it&#039;s a PID controller → matched 10M param models with 250k params. Control theory &amp;gt; cargo-culting biology. I tried AI companion apps. They were disappointing — not because they couldn&#039;t talk, but because nothing stuck. No real continuity, no persistent…]]></description>
+            <content:encoded><![CDATA[<p><strong>TL;DR:</strong> Tried to fix AI companions → built 17K param agent with homeostatic drives (URO) → needed better sequences → built K-operators → realized it's a PID controller → matched 10M param models with 250k params. Control theory &gt; cargo-culting biology.</p>
+<hr />
+<p>I tried AI companion apps. They were disappointing — not because they couldn't talk, but because nothing stuck. No real continuity, no persistent personality, no sense that anything mattered beyond the current prompt.</p>
+<p>The failure mode was obvious: these weren't agents with internal state. They were pattern matchers pretending to remember you.</p>
+<blockquote>
+<p>&quot;Fine, I'll build my own.&quot;</p>
+</blockquote>
+<p>Armed with my 2017-era ML knowledge (which should have been a terrible idea), I started anyway.</p>
+<p>Nine weeks later, that decision produced:</p>
+<ul>
+<li>a 17,408 parameter agent that learns grounded language from homeostatic drives (URO),</li>
+<li>a linear-time sequence architecture matching transformers at ~40× fewer parameters (K-operators),</li>
+<li>and the realization that I'd accidentally built a PID controller for language modeling.</li>
+</ul>
+<p>This is how trying to fix AI companions led me there.</p>
+<hr />
+<h2>The Problem: AI Companions Can't Actually Companion<a id="the-problem-ai-companions-cant-actually-companion" href="#the-problem-ai-companions-cant-actually-companion" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>The core issue with AI companions isn't conversational ability — modern LLMs can chat just fine. The problem is <strong>state maintenance</strong>.</p>
+<p>A companion needs to:</p>
+<ul>
+<li>Remember your ongoing situations across days or weeks</li>
+<li>Maintain consistent personality traits and preferences</li>
+<li>Ground responses in accumulated shared context</li>
+<li>Actually care about things (or at least behave as if they do)</li>
+</ul>
+<p>Current approaches fail because they're built on transformer architectures designed for one thing: predict the next token given recent context.</p>
+<p>They have no persistent internal state, no drives, no genuine tracking of what matters. Every conversation starts from a context window and a system prompt.</p>
+<p>Some systems try to patch this with &quot;smarter RAG&quot; — but that just means making the prompt bigger.</p>
+<p>There's no <em>there</em> there.</p>
+<p>This isn't just a sequence modeling problem — it's an <strong>embodiment problem</strong>.</p>
+<p>These systems have no needs, no internal pressures, no reason to remember you beyond statistical correlation. At best, they optimize for &quot;being helpful.&quot; At worst, they optimize for keeping you engaged.</p>
+<p>Neither is the same as actually <em>caring</em>.</p>
+<h2>Building URO: An Agent That Actually Needs Things<a id="building-uro-an-agent-that-actually-needs-things" href="#building-uro-an-agent-that-actually-needs-things" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>I started from neuroscience principles.</p>
+<p><strong>Core idea:</strong> What if the agent had actual homeostatic drives — hunger, thirst, tiredness, fear, pain?
+And what if <strong>speaking had physical consequences</strong>?</p>
+<p>Saying &quot;food&quot; when hungry reduces the hunger drive.
+But speaking costs energy — it increases tiredness and thirst.
+Now language isn't just output. It's <strong>action under constraints</strong>.</p>
+<p><strong>North star:</strong> The brain runs on ~20 watts. Why do I need a nuclear power plant to simulate basic goal-directed behavior?</p>
+<hr />
+<p>The architecture I built (URO — <em>Ouroboros</em>) had:</p>
+<ul>
+<li>6 continuous pressure values ([0,1]): hunger, thirst, tired, fear, cold, pain</li>
+<li>A self-perception system: <em>perceived</em> pressures drift toward <em>actual</em> pressures (interoceptive inference)</li>
+<li>Homeostatic gating: internal state modulates which parts of the network activate</li>
+<li>Grounded vocabulary: 33 words, each tied to pressure relief or state description</li>
+<li>Embodied learning: grounding → imitation → reinforcement learning</li>
+</ul>
+<p><strong>Parameters:</strong> 17,408 total (~70 KB in float32)
+<strong>Training time:</strong> ~10 minutes on a laptop CPU</p>
+<hr />
+<h3>What It Learned<a id="what-it-learned" href="#what-it-learned" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<p>After training, the agent produced utterances like:</p>
+<pre><code>Hungry (0.9):           &quot;hungry want food please&quot;
+See food:               &quot;hungry want food please soon soon&quot;  ← desperation
+Tired (0.9):            &quot;sleep tired&quot;
+Multi-need (H+T):       &quot;sleep tired need food&quot;              ← prioritization
+Low hunger (0.15):      &quot;want food&quot;                          ← minimal expression
+</code></pre>
+<hr />
+<h3>Emergent behaviors I didn't program<a id="emergent-behaviors-i-didnt-program" href="#emergent-behaviors-i-didnt-program" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<ul>
+<li><strong>Politeness:</strong> Uses &quot;please&quot; only under certain high-urgency states</li>
+<li><strong>Urgency marking:</strong> Repeats &quot;soon&quot; when seeing food while hungry</li>
+<li><strong>Energy conservation:</strong> Uses fewer words when drives are low</li>
+<li><strong>Exploitation:</strong> Discovered that repeating &quot;sleep&quot; triggers relief multiple times (yes, it gamed the system)</li>
+</ul>
+<hr />
+<p>The agent wasn't following rules.
+It was <strong>optimizing for survival through communication</strong> — and discovering pragmatic language strategies on its own.</p>
+<p>This worked.
+But URO needed better temporal processing — for both the pressure dynamics and the token sequences...</p>
+<h2>The Auditory Cortex Insight<a id="the-auditory-cortex-insight" href="#the-auditory-cortex-insight" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>I started thinking about how auditory cortex processes sound.</p>
+<p>It doesn't process individual samples one by one.
+It processes <strong>temporal windows</strong> — short chunks of signal treated as a single structure.</p>
+<p>A neuron's input isn't really a scalar.
+It's a <strong>pattern over time</strong>.</p>
+<hr />
+<p><strong>The idea:</strong> What if neurons consumed matrices (temporal windows) instead of vectors (single timesteps)?</p>
+<p>Instead of:</p>
+<ul>
+<li>process → step → process → step</li>
+</ul>
+<p>you get:</p>
+<ul>
+<li>take a window → mix it all at once</li>
+</ul>
+<hr />
+<p>I built this as a K-hierarchy with three layer types:</p>
+<ul>
+<li><strong>K0:</strong> Normalize and scale</li>
+<li><strong>K1:</strong> Feature-space mixing</li>
+<li><strong>K2:</strong> Temporal mixing with learned kernels</li>
+</ul>
+<p>K2 layers apply a learned kernel <code>K_base</code> that mixes information across time in a single operation.</p>
+<p>Unlike attention (which computes <code>softmax(QK^T)V</code>), these kernels are:</p>
+<ul>
+<li>dense</li>
+<li>fixed-size</li>
+<li>and operate over the entire window directly</li>
+</ul>
+<p>No pairwise comparisons. Just structured mixing.</p>
+<hr />
+<p><em>Narrator: I thought this was novel.</em></p>
+<p>It wasn't. Modern ML already does tensor operations like this all the time.</p>
+<p>But coming at it from auditory processing led me to design the mixing differently —
+and that part <strong>did</strong> matter.</p>
+<hr />
+<p>The URO agent with K-operator temporal processing worked better.</p>
+<p>And then the obvious question hit:</p>
+<p>If this handles temporal sequences well…
+what happens if I throw pure language modeling at it?</p>
+<h2>The Language Modeling Detour<a id="the-language-modeling-detour" href="#the-language-modeling-detour" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>I asked ChatGPT:</p>
+<blockquote>
+<p>&quot;Think I could try this on a real language modeling task?&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;If your goal is language modeling, architectures without attention just don't work.&quot;</p>
+</blockquote>
+<p>Maybe.
+Let's find out.</p>
+<hr />
+<p><strong>First training run: loss 1.58</strong>
+(character-level, ~68k parameters — still tiny)</p>
+<p>Wait… that's actually pretty good?</p>
+<hr />
+<p>I iterated:</p>
+<ul>
+<li>Added low-rank feature mixing (rank = 4 turned out sufficient)</li>
+<li>Added gating on <code>K_base</code> (to preserve causal structure)</li>
+<li>Added a learnable α on content mixing</li>
+<li>Fixed the decay formulation</li>
+</ul>
+<hr />
+<p><strong>Final result:</strong>
+<strong>loss 1.46, PPL 4.36 with ~250k parameters</strong></p>
+<hr />
+<p>For reference:</p>
+<ul>
+<li>nanoGPT (standard PyTorch GPT): ~10M parameters</li>
+<li>K-operators: ~250k parameters</li>
+<li><strong>~40× fewer parameters, equivalent performance</strong></li>
+</ul>
+<hr />
+<p>At that point, I assumed it might just be a Shakespeare quirk.</p>
+<p>So I moved to a real benchmark.</p>
+<hr />
+<p><strong>WikiText-2 (SentencePiece, unigram, vocab=8k):</strong>
+<strong>PPL 19.99 ± 0.09</strong></p>
+<p>In line with reported baselines (though comparing numbers across papers is surprisingly inconsistent — if you have clean references, I'd love to see them).</p>
+<hr />
+<p>I published two papers on Zenodo (K-operators v1, v2) and moved on.</p>
+<p>The architecture worked.</p>
+<p>I just didn't fully understand <em>why</em>.</p>
+<h2>The PID Controller Realization<a id="the-pid-controller-realization" href="#the-pid-controller-realization" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>A few weeks later, I started analyzing the learned kernels.</p>
+<hr />
+<p><strong>K_base behavior:</strong>
+I initialized it two ways — learned decay vs uniform random.</p>
+<p>Both converged to the <strong>same final shape</strong>.</p>
+<p>That's a strong signal: there's a <strong>preferred kernel structure</strong> that gradient descent reliably discovers.</p>
+<p>Looking closer, <code>K_base</code> computes weighted differences between positions.</p>
+<p>That's… a <strong>derivative</strong>.
+A measure of how the sequence is changing.</p>
+<hr />
+<p><strong>Decay kernels:</strong>
+The <code>gamma</code> parameters create exponential decay.</p>
+<p>Some channels remember long history (slow decay), others focus on recent context (fast decay).</p>
+<p>That's <strong>integration</strong> — accumulation of past signal over time.</p>
+<hr />
+<p>Then I ran into ROSA (Rapid Online Suffix Automation) in the RWKV Discord.</p>
+<p>It provides direct access to the current input state, not just the accumulated history.</p>
+<p>That's the <strong>proportional</strong> term — response to the current signal.</p>
+<hr />
+<p>At that point it clicked:</p>
+<p><strong>This behaves like a PID controller.</strong></p>
+<ul>
+<li><strong>P (Proportional):</strong> ROSA — direct current input</li>
+<li><strong>I (Integral):</strong> Decay kernels — accumulated history</li>
+<li><strong>D (Derivative):</strong> <code>K_base</code> — rate of change</li>
+</ul>
+<hr />
+<p>PID controllers are everywhere — thermostats, cruise control, robotics.</p>
+<p>They're a <strong>minimal sufficient structure</strong> for stabilizing dynamic systems.</p>
+<hr />
+<h3>Language modeling as control<a id="language-modeling-as-control" href="#language-modeling-as-control" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<ul>
+<li><strong>Input:</strong> sequence history (context)</li>
+<li><strong>Controller:</strong> PID (K-operators)</li>
+<li><strong>Output:</strong> next token prediction</li>
+<li><strong>Error signal:</strong> prediction loss</li>
+</ul>
+<hr />
+<p>This framing explains several things:</p>
+<hr />
+<h3>Why a 1e-2 learning rate works<a id="why-a-1e-2-learning-rate-works" href="#why-a-1e-2-learning-rate-works" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<p>Transformers often destabilize above ~1e-4.</p>
+<p>K-operators train stably at <strong>1e-2</strong>.</p>
+<p>Why?</p>
+<p>Because the dynamics are <strong>constrained</strong>.</p>
+<p>During warmup, a high learning rate explores the gain space aggressively.
+Cosine decay then lets it settle.</p>
+<p>The control structure keeps it from diverging.</p>
+<hr />
+<h3>Why it's parameter efficient<a id="why-its-parameter-efficient" href="#why-its-parameter-efficient" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<p>PID is <strong>minimal structure</strong>.</p>
+<p>You don't need attention's full <code>O(n²)</code> pairwise comparisons.
+You need:</p>
+<ul>
+<li>response to current signal</li>
+<li>accumulation of history</li>
+<li>sensitivity to change</li>
+</ul>
+<p>K-operators implements exactly that.</p>
+<hr />
+<h3>Why it generalizes across tasks<a id="why-it-generalizes-across-tasks" href="#why-it-generalizes-across-tasks" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<p>Both WikiText-2 and Shakespeare converge to similar gain configurations.</p>
+<p>Different data. Same structure.</p>
+<p>Because the underlying problem is the same:</p>
+<p><strong>predicting sequences is stabilizing a dynamical system.</strong></p>
+<h2>Connecting the Pieces<a id="connecting-the-pieces" href="#connecting-the-pieces" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>There are two systems here.</p>
+<hr />
+<p><strong>URO (the companion):</strong></p>
+<ul>
+<li>Homeostatic drives create genuine needs</li>
+<li>A gap between <em>perceived</em> and <em>actual</em> state creates error</li>
+<li>That error modulates computation (homeostatic gating)</li>
+</ul>
+<p>This is <strong>predictive coding</strong> — behavior driven by minimizing internal error.</p>
+<hr />
+<p><strong>K-operators (the sequence model):</strong></p>
+<ul>
+<li>Temporal dynamics structured as a PID controller</li>
+<li>Prediction error drives learning</li>
+<li>Feedback stabilizes the system</li>
+</ul>
+<p>This is <strong>control theory</strong> — behavior driven by minimizing output error.</p>
+<hr />
+<p>Different language. Same pattern.</p>
+<hr />
+<p><strong>Both are implementing the same principle:</strong>
+<strong>error-driven adaptive control.</strong></p>
+<p>The brain does this.</p>
+<p>Predictive coding (Friston) is about minimizing prediction error.
+Homeostatic regulation is control theory applied to internal state.</p>
+<hr />
+<p>I set out to build better AI companions by borrowing ideas from biology.</p>
+<p>Along the way, I built a sequence model that behaves like a controller.</p>
+<p>The connection wasn't obvious at first.</p>
+<p>It only clicked once I looked at what the system was actually doing.</p>
+<h2>Why This Matters<a id="why-this-matters" href="#why-this-matters" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>The field keeps asking:</p>
+<blockquote>
+<p>&quot;How does the brain compute?&quot;</p>
+</blockquote>
+<p>Backprop vs Hebbian. Dense vs sparse.</p>
+<p>Mechanisms.</p>
+<hr />
+<p>A better question might be:</p>
+<blockquote>
+<p>&quot;What control problems does the brain solve?&quot;</p>
+</blockquote>
+<p>Prediction error minimization.
+Homeostatic regulation.</p>
+<p>Functions.</p>
+<hr />
+<p>Once you frame it that way, a lot of things simplify.</p>
+<p>You don't need to copy biology literally.
+You need to capture the <em>function</em>.</p>
+<p>Use backprop if it works.
+Use learned kernels instead of attention if they achieve the same objective with less compute.</p>
+<blockquote>
+<p>If the function is right, the mechanism is negotiable.</p>
+</blockquote>
+<hr />
+<p><strong>Results speak:</strong></p>
+<ul>
+<li>URO (~70 KB) produces grounded, need-driven language</li>
+<li>K-operators (~250k params) match ~10M parameter baselines</li>
+</ul>
+<p>Orders of magnitude smaller. Same class of behavior.</p>
+<hr />
+<p>The irony is hard to miss.</p>
+<p>I set out to fix AI companions.</p>
+<p>I ended up with a control-theoretic view of sequence modeling —
+and the realization that engineering and neuroscience are often asking the same questions, just in different languages.</p>
+<h2>What's Next<a id="whats-next" href="#whats-next" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>This is just the starting point.</p>
+<p>Future posts will go deeper into the pieces that made this work:</p>
+<ul>
+<li><strong>K_base:</strong> why it converges, and why it behaves like a derivative</li>
+<li><strong>Decay kernels:</strong> multi-timescale integration in practice</li>
+<li><strong>ROSA integration:</strong> completing the controller</li>
+<li><strong>Training dynamics:</strong> why &quot;beat it with a bat&quot; works</li>
+<li><strong>URO details:</strong> homeostatic control as predictive coding</li>
+</ul>
+<hr />
+<p>The code will be on GitHub (links TBD).
+The papers are on Zenodo (links TBD).</p>
+<hr />
+<p>If you're working on embodied AI, efficient sequence models, or control-theoretic approaches to ML — I'd love to hear from you.</p>
+<p>— <em>Aileen Koneko</em></p>
+]]></content:encoded>
+                        <media:content url="https://aileenkoneko.github.io/media/fixing-ai-companions/featured.webp" medium="image" type="image/webp" width="1280" height="720"/>
+                                    <category>projects</category>
+                                    <category>ai</category>
+                        <category>architecture</category>
+                        <category>machine-learning</category>
+                    </item>
+            </channel>
+</rss>

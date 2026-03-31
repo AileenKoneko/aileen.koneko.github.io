@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+    
+    
+                    
+                    <url>
+        <loc>https://aileenkoneko.github.io/blog/fixing-ai-companions/</loc>
+                <lastmod>2026-03-25</lastmod>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                <image:image>
+            <image:loc>https://aileenkoneko.github.io/media/fixing-ai-companions/featured.webp</image:loc>
+            <image:title>Abstract representation of a control system</image:title>        </image:image>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/blog/fixing-ai-companions/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/blog/fixing-ai-companions/"/>
+                        
+    </url>
+                <url>
+        <loc>https://aileenkoneko.github.io/</loc>
+                <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/"/>
+                        
+    </url>
+                <url>
+        <loc>https://aileenkoneko.github.io/blog/</loc>
+                <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/blog/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/blog/"/>
+                        
+    </url>
+                <url>
+        <loc>https://aileenkoneko.github.io/blog/projects/</loc>
+                <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/projects/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/projects/"/>
+                        
+    </url>
+                <url>
+        <loc>https://aileenkoneko.github.io/blog/tutorials/</loc>
+                <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/blog/tutorials/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/blog/tutorials/"/>
+                        
+    </url>
+                <url>
+        <loc>https://aileenkoneko.github.io/blog/community/</loc>
+                <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/blog/community/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/blog/community/"/>
+                        
+    </url>
+                <url>
+        <loc>https://aileenkoneko.github.io/about/</loc>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/about/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/about/"/>
+                        
+    </url>
+                        <url>
+        <loc>https://aileenkoneko.github.io/papers/</loc>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/papers/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/papers/"/>
+                        
+    </url>
+                <url>
+        <loc>https://aileenkoneko.github.io/projects/</loc>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/projects/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/projects/"/>
+                        
+    </url>
+                <url>
+        <loc>https://aileenkoneko.github.io/privacy-policy/</loc>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                <image:image>
+            <image:loc>https://aileenkoneko.github.io/media/privacy-policy/featured.webp</image:loc>
+            <image:title>Abstract privacy concept</image:title>        </image:image>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/privacy-policy/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/privacy-policy/"/>
+                        
+    </url>
+            
+</urlset>
