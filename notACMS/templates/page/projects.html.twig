@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ content.title() }} | {{ site_name }}{% endblock %}
+{% block meta_description %}{{ content.description() }}{% endblock %}
+{% block og_title %}{{ content.title() }}{% endblock %}
+
+{% block body %}
+<div class="projects-page" data-pagefind-body>
+    <article class="page-content">
+        <header class="page-header">
+            <h1 data-pagefind-meta="title">{{ content.title() }}</h1>
+            <p class="page-header__sub">Also see: <a href="{{ path('papers_' ~ locale) }}">Papers</a>.</p>
+        </header>
+    </article>
+
+    <div class="projects-grid">
+
+        <a href="https://github.com/AileenKoneko/K-language-model" class="project-card" target="_blank" rel="noopener">
+            <div class="project-card__body">
+                <div class="project-card__header">
+                    <h2 class="project-card__title">K-Language-Model</h2>
+                    <span class="project-card__link-icon" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-card__desc">A linear-time sequence architecture based on K-operators — a PID-inspired alternative to attention that matches transformer performance at ~40× fewer parameters. Tested on Shakespeare and WikiText-2.</p>
+                <div class="project-card__tags">
+                    <span class="badge bg-secondary">Python</span>
+                    <span class="badge bg-secondary">PyTorch</span>
+                    <span class="badge bg-secondary">sequence-modeling</span>
+                </div>
+            </div>
+        </a>
+
+        <div class="project-card project-card--wip">
+            <div class="project-card__body">
+                <div class="project-card__header">
+                    <h2 class="project-card__title">URO</h2>
+                    <span class="project-card__badge">work in progress</span>
+                </div>
+                <p class="project-card__desc">A 17K parameter homeostatic agent that learns grounded language from internal drives — hunger, thirst, tiredness. Treats language as action under biological constraints, not pattern matching.</p>
+                <div class="project-card__tags">
+                    <span class="badge bg-secondary">Python</span>
+                    <span class="badge bg-secondary">embodied-ai</span>
+                    <span class="badge bg-secondary">homeostatic</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card project-card--wip">
+            <div class="project-card__body">
+                <div class="project-card__header">
+                    <h2 class="project-card__title">K-companion</h2>
+                    <span class="project-card__badge">work in progress</span>
+                </div>
+                <p class="project-card__desc">An AI companion system built on URO's homeostatic architecture. Persistent internal state, genuine needs, and actual continuity across conversations — not a context window pretending to remember you.</p>
+                <div class="project-card__tags">
+                    <span class="badge bg-secondary">Python</span>
+                    <span class="badge bg-secondary">embodied-ai</span>
+                    <span class="badge bg-secondary">companion-ai</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

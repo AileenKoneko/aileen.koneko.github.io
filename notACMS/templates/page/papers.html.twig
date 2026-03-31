@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ content.title() }} | {{ site_name }}{% endblock %}
+{% block meta_description %}{{ content.description() }}{% endblock %}
+{% block og_title %}{{ content.title() }}{% endblock %}
+
+{% block body %}
+<div class="papers-page" data-pagefind-body>
+    <article class="page-content">
+        <header class="page-header">
+            <h1 data-pagefind-meta="title">{{ content.title() }}</h1>
+            <p class="page-header__sub">Preprints archived on <a href="https://zenodo.org" target="_blank" rel="noopener">Zenodo</a>. Also see: <a href="{{ path('projects_' ~ locale) }}">Projects</a>.</p>
+        </header>
+    </article>
+
+    <div class="projects-grid">
+
+        <a href="https://zenodo.org/records/19136398" class="project-card" target="_blank" rel="noopener">
+            <div class="project-card__body">
+                <div class="project-card__header">
+                    <h2 class="project-card__title">K-Operators: A Linear-Time Sequence Mixer with Learned Decayed Positional Kernels</h2>
+                    <span class="project-card__link-icon" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-card__desc">Proposes K-operators — a PID-inspired mechanism for sequence mixing that replaces attention with learned, decayed positional kernels. Runs in linear time and matches transformer performance on language modeling benchmarks at a fraction of the parameter count.</p>
+                <div class="project-card__tags">
+                    <span class="badge bg-secondary">sequence-modeling</span>
+                    <span class="badge bg-secondary">linear-attention</span>
+                    <span class="badge bg-secondary">Zenodo</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://zenodo.org/records/19004569" class="project-card" target="_blank" rel="noopener">
+            <div class="project-card__body">
+                <div class="project-card__header">
+                    <h2 class="project-card__title">Kernels might be what you need</h2>
+                    <span class="project-card__link-icon" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-card__desc">Argues that kernel methods — rather than attention or convolutions — are the natural primitive for sequence modeling. Reviews why learned positional kernels offer expressivity, efficiency, and inductive biases that other architectures struggle to combine.</p>
+                <div class="project-card__tags">
+                    <span class="badge bg-secondary">kernel-methods</span>
+                    <span class="badge bg-secondary">sequence-modeling</span>
+                    <span class="badge bg-secondary">Zenodo</span>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</div>
+{% endblock %}

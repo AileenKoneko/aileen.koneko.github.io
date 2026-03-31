@@ -1,0 +1,11 @@
+<div class="post-card-mini{% if post.isScheduled() %} post-card-mini--scheduled{% endif %}">
+    <div class="post-card-mini__body">
+        <a href="{{ post.url() }}" class="post-card-mini__title">
+            {{ post.title() }}
+            {% if post.isScheduled() %}<span class="post-card-badge post-card-badge--planned">{{ 'badge.planned'|trans }}</span>{% endif %}
+        </a>
+        <span class="post-card-mini__meta">
+            {{ include('components/post_meta_line.html.twig') }}
+        </span>
+    </div>
+</div>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+    
+    
+                    
+                    <url>
+        <loc>https://example.com/blog/fixing-ai-companions/</loc>
+                <lastmod>2026-03-25</lastmod>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                <image:image>
+            <image:loc>https://example.com/media/fixing-ai-companions/featured.webp</image:loc>
+            <image:title>Abstract representation of a control system</image:title>        </image:image>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/blog/fixing-ai-companions/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/blog/fixing-ai-companions/"/>
+                        
+    </url>
+                <url>
+        <loc>https://example.com/</loc>
+                <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/"/>
+                        
+    </url>
+                <url>
+        <loc>https://example.com/blog/</loc>
+                <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/blog/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/blog/"/>
+                        
+    </url>
+                <url>
+        <loc>https://example.com/blog/projects/</loc>
+                <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/projects/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/projects/"/>
+                        
+    </url>
+                <url>
+        <loc>https://example.com/blog/tutorials/</loc>
+                <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/blog/tutorials/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/blog/tutorials/"/>
+                        
+    </url>
+                <url>
+        <loc>https://example.com/blog/community/</loc>
+                <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/blog/community/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/blog/community/"/>
+                        
+    </url>
+                <url>
+        <loc>https://example.com/about/</loc>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/about/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/about/"/>
+                        
+    </url>
+                        <url>
+        <loc>https://example.com/papers/</loc>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/papers/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/papers/"/>
+                        
+    </url>
+                <url>
+        <loc>https://example.com/projects/</loc>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/projects/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/projects/"/>
+                        
+    </url>
+                <url>
+        <loc>https://example.com/privacy-policy/</loc>
+                <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+                <image:image>
+            <image:loc>https://example.com/media/privacy-policy/featured.webp</image:loc>
+            <image:title>Abstract privacy concept</image:title>        </image:image>
+                                                        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/privacy-policy/"/>
+                                    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/privacy-policy/"/>
+                        
+    </url>
+            
+</urlset>

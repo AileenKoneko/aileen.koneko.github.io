@@ -1,0 +1,12 @@
+<footer class="site-footer">
+    <div class="container">
+        <span class="terminal-prompt">
+            <span class="terminal-host">guest@www</span><span class="terminal-sep">:</span><span class="terminal-path">{{ terminal_path|raw }}</span>
+            <span class="terminal-dollar"> $ <span class="terminal-cursor"></span></span>
+        </span>
+        <span class="site-footer__right">
+            <a href="{{ privacy_url }}">{{ 'nav.privacy_policy'|trans }}</a>
+            <span>&copy; {{ "now"|date("Y") }} <a href="{{ home_url }}">{{ site_name }}</a></span>
+        </span>
+    </div>
+</footer>

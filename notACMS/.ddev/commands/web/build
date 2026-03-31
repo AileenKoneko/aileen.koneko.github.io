@@ -1,0 +1,29 @@
+#!/bin/bash
+## Description: Build assets and static site (clears dart-sass cache first)
+## Usage: build
+## Example: ddev build
+
+cd /var/www/html || exit 1
+
+echo "==> Removing dart-sass binary (architecture-specific)"
+rm -rf var/dart-sass
+
+echo "==> Clearing cache"
+php bin/console cache:clear
+
+echo "==> Compiling SCSS"
+php bin/console sass:build
+
+echo "==> Clearing compiled assets"
+rm -rf public/assets
+
+echo "==> Compiling assets"
+php bin/console asset-map:compile
+
+echo "==> Building static site"
+php bin/console app:build -v
+
+echo "==> Building search index"
+npx --yes pagefind --site public/static --output-path public/pagefind
+
+echo "==> Done."

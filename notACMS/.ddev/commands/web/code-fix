@@ -1,0 +1,25 @@
+#!/bin/bash
+## Description: Auto-fix PHP code style issues
+## Usage: code-fix
+## Example: ddev code-fix
+
+cd /var/www/html || exit 1
+
+echo "================================"
+echo "Fixing Code Style Issues"
+echo "================================"
+echo ""
+
+echo "Running PHP CS Fixer..."
+vendor/bin/php-cs-fixer fix --verbose 2>&1
+EXIT_CODE=$?
+
+echo ""
+echo "================================"
+if [ $EXIT_CODE -eq 0 ]; then
+    echo "✅ Code style issues fixed!"
+    exit 0
+else
+    echo "❌ Some issues could not be fixed automatically"
+    exit 1
+fi

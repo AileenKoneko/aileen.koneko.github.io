@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+parameters:
+    app.posts_per_page: '%env(int:POSTS_PER_PAGE)%'
+    app.rss_limit: '%env(int:RSS_LIMIT)%'
+    app.image_variant_widths: '%env(json:IMAGE_VARIANT_WIDTHS)%'
+    app.image_quality: '%env(int:IMAGE_QUALITY)%'
+    app.image_magick_flags: '%env(IMAGE_MAGICK_FLAGS)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'

@@ -19,6 +19,5 @@ Current projects:
 
 You can find me on:
 - GitHub: [github.com/AileenKoneko](https://github.com/AileenKoneko/K-language-model)
-- Papers: [Zenodo](https://zenodo.org/records/19136398) (add links)
-- Twitter/X: [AileenKoneko](https://twitter.com/AileenKoneko) (add link)
-- Final Fantasy XIV - Chaos DC
+- Twitter/X: [AileenKoneko](https://twitter.com/AileenKoneko)
+- Final Fantasy XIV - Chaos DC Louisoix - Black Mage main, but I dabble in other classes too. Always down for a dungeon run or venue hopping :3

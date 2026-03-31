@@ -1,0 +1,80 @@
+server {
+    listen 80;
+    server_name _;
+    root /app/public;
+    index index.html;
+    server_tokens off;
+
+    # Docker's internal resolver — resolves upstream lazily at request time
+    resolver 127.0.0.11 valid=10s;
+    set $php_upstream php:9000;
+
+    # Security headers
+    add_header X-Frame-Options           "SAMEORIGIN"                       always;
+    add_header X-Content-Type-Options    "nosniff"                          always;
+    add_header Referrer-Policy           "strict-origin-when-cross-origin"  always;
+    add_header Permissions-Policy        "camera=(), microphone=(), geolocation=()" always;
+    # script-src: unsafe-inline needed for AssetMapper importmap; wasm-unsafe-eval needed for Pagefind; data: needed for importmap CSS stubs
+    add_header Content-Security-Policy   "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' data: challenges.cloudflare.com static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src challenges.cloudflare.com; connect-src 'self' challenges.cloudflare.com cloudflareinsights.com;" always;
+
+    # Contact form — only these routes go to PHP-FPM
+    # LOCALE-DEPENDENT: add /{locale}/api for each non-default locale
+    location ~ ^/api/ {
+        fastcgi_pass $php_upstream;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /app/public/index.php;
+        fastcgi_param SCRIPT_NAME     /index.php;
+        fastcgi_param DOCUMENT_ROOT   /app/public;
+        fastcgi_read_timeout 30;
+    }
+
+    # Language-aware 404 — serve locale-specific error page based on URL prefix
+    # LOCALE-DEPENDENT: add if-block for each non-default locale (/{locale}/ → /{locale}/404.html)
+    error_page 404 @error_404;
+    location @error_404 {
+        root /app/public/static;
+        rewrite ^ /404.html break;
+    }
+
+    # Language-aware 5xx — serve locale-specific error page based on URL prefix
+    # LOCALE-DEPENDENT: add if-block for each non-default locale (/{locale}/ → /{locale}/500.html)
+    error_page 500 502 503 504 @error_5xx;
+    location @error_5xx {
+        root /app/public/static;
+        rewrite ^ /500.html break;
+    }
+
+    # SEO redirects: old cookie policy → privacy policy
+    # LOCALE-DEPENDENT: PL target URL uses translated slug
+    location = /cookie-policy/ { return 301 /privacy-policy/; }
+
+    # Catch-all: /YYYY/MM/DD/slug/ → /blog/slug/  (EN dated URLs)
+    # LOCALE-DEPENDENT: target path uses default locale's blog category route
+    location ~ "^\d{4}/\d{2}/\d{2}/([a-z0-9-]+)/$" { return 301 /blog/$1/; }
+
+    # Redirects: old /uploads/ paths → new /media/ paths
+    include /app/docker/nginx-uploads-redirects.conf;
+
+    # Hashed assets (CSS, JS, fonts) — safe to cache for 1 year (hash in filename changes on deploy)
+    # Assets are at public/assets/ (not public/static/assets/), so use $uri not /static$uri
+    location ^~ /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    # Media images — not hashed, 30-day cache
+    location ^~ /media/ {
+        add_header Cache-Control "public, max-age=2592000" always;
+        try_files /static$uri =404;
+    }
+
+    # Everything else: static files only
+    # Try pre-rendered HTML, then XML (RSS/sitemap), then bare file, then 404
+    location / {
+        try_files /static$uri/index.html /static$uri/index.xml /static$uri $uri =404;
+    }
+
+    # Deny hidden files
+    location ~ /\. { deny all; }
+}

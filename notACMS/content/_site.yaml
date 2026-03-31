@@ -1,0 +1,25 @@
+site:
+  name: "Aileen Koneko"
+  description: "Writing about AI, machine learning, and ideas from the edges of the field."
+  base_url: "https://example.com"
+  locales:
+    en:
+      label: "English"
+      og_locale: en_US
+      date_format: "M d, Y"
+
+  author:
+    name: "Aileen Koneko"
+    initials: "AK"
+    email: "aileen.koneko@protonmail.com"
+    skills:
+      research: [Machine Learning, Sequence Modeling, Embodied AI]
+      tools: [Python, PyTorch, Control Theory]
+      interests: [Efficient Architectures, Homeostatic Systems, Neuroscience-Inspired AI]
+    recommendations: []
+  social:
+    - name: github
+      url: "https://github.com"
+    - name: linkedin
+      url: "https://www.linkedin.com"
+  posts_per_page: 10
