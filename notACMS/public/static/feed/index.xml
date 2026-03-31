@@ -5,15 +5,15 @@
      xmlns:media="http://search.yahoo.com/mrss/">
     <channel>
         <title>Aileen Koneko</title>
-        <link>https://example.com/</link>
+        <link>https://aileenkoneko.github.io/</link>
         <description>Writing about AI, machine learning, and ideas from the edges of the field.</description>
         <language>en</language>
-        <atom:link href="https://example.com/feed/" rel="self" type="application/rss+xml"/>
+        <atom:link href="https://aileenkoneko.github.io/feed/" rel="self" type="application/rss+xml"/>
                 <lastBuildDate>Wed, 25 Mar 2026 00:00:00 +0000</lastBuildDate>
                         <item>
             <title><![CDATA[Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language]]></title>
-            <link>https://example.com/blog/fixing-ai-companions/</link>
-            <guid isPermaLink="true">https://example.com/blog/fixing-ai-companions/</guid>
+            <link>https://aileenkoneko.github.io/blog/fixing-ai-companions/</link>
+            <guid isPermaLink="true">https://aileenkoneko.github.io/blog/fixing-ai-companions/</guid>
                         <pubDate>Wed, 25 Mar 2026 00:00:00 +0000</pubDate>
                         <description><![CDATA[TL;DR: Tried to fix AI companions → built 17K param agent with homeostatic drives (URO) → needed better sequences → built K-operators → realized it&#039;s a PID controller → matched 10M param models with 250k params. Control theory &amp;gt; cargo-culting biology. I tried AI companion apps. They were disappointing — not because they couldn&#039;t talk, but because nothing stuck. No real continuity, no persistent…]]></description>
             <content:encoded><![CDATA[<p><strong>TL;DR:</strong> Tried to fix AI companions → built 17K param agent with homeostatic drives (URO) → needed better sequences → built K-operators → realized it's a PID controller → matched 10M param models with 250k params. Control theory &gt; cargo-culting biology.</p>
@@ -323,7 +323,7 @@ The papers are on Zenodo (links TBD).</p>
 <p>If you're working on embodied AI, efficient sequence models, or control-theoretic approaches to ML — I'd love to hear from you.</p>
 <p>— <em>Aileen Koneko</em></p>
 ]]></content:encoded>
-                        <media:content url="https://example.com/media/fixing-ai-companions/featured.webp" medium="image" type="image/webp" width="1280" height="720"/>
+                        <media:content url="https://aileenkoneko.github.io/media/fixing-ai-companions/featured.webp" medium="image" type="image/webp" width="1280" height="720"/>
                                     <category>projects</category>
                                     <category>ai</category>
                         <category>architecture</category>
