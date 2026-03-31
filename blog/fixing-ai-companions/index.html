@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-locales="en" data-default-locale="en" data-code-copy-label="copy" data-code-copied-label="copied!" data-code-copy-aria="Copy code" data-toc-label="Table of Contents">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language | Aileen Koneko</title>
+    <meta name="description" content="How trying to fix AI companions led to building a 17K parameter homeostatic agent (URO) and discovering that efficient sequence modeling is essentially a PID controller.">
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1">    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+                                                    <link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/blog/fixing-ai-companions/">
+                                        <link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/blog/fixing-ai-companions/">
+                        
+            <link rel="preload" href="/assets/locale-redirect-fz3NwSc.js" as="script">
+    <script src="/assets/locale-redirect-fz3NwSc.js"></script>
+    
+        <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Aileen Koneko">
+    <meta property="og:title" content="Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language">
+    <meta property="og:description" content="How trying to fix AI companions led to building a 17K parameter homeostatic agent (URO) and discovering that efficient sequence modeling is essentially a PID controller.">
+                    <meta property="og:image" content="https://aileenkoneko.github.io/media/fixing-ai-companions/featured.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:url" content="https://aileenkoneko.github.io/blog/fixing-ai-companions/">
+    <meta property="og:locale" content="en_US">
+                <meta property="article:published_time" content="2026-03-25T00:00:00+00:00">
+<meta property="article:author" content="https://aileenkoneko.github.io/about/">
+<meta property="article:section" content="projects">
+<meta property="article:tag" content="ai">
+<meta property="article:tag" content="architecture">
+<meta property="article:tag" content="machine-learning">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language">
+    <meta name="twitter:description" content="How trying to fix AI companions led to building a 17K parameter homeostatic agent (URO) and discovering that efficient sequence modeling is essentially a PID controller.">
+    <meta name="twitter:image" content="https://aileenkoneko.github.io/media/fixing-ai-companions/featured.webp">
+
+    <link rel="canonical" href="https://aileenkoneko.github.io/blog/fixing-ai-companions/">
+    <link rel="alternate" type="application/rss+xml" title="Aileen Koneko RSS" href="/feed/">
+        
+            
+<link rel="stylesheet" href="/assets/styles/app-5SSPEle.css">
+<script type="importmap">
+{
+    "imports": {
+        "app": "/assets/app-3duP3cO.js",
+        "/assets/styles/app.css": "data:application/javascript,",
+        "/assets/lightbox.js": "/assets/lightbox-jwYpOVl.js"
+    }
+}
+</script><script>
+if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (function () {
+    const script = document.createElement('script');
+    script.src = 'https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js';
+    script.setAttribute('crossorigin', 'anonymous');
+    script.setAttribute('integrity', 'sha384-ie1x72Xck445i0j4SlNJ5W5iGeL3Dpa0zD48MZopgWsjNB/lt60SuG1iduZGNnJn');
+    document.head.appendChild(script);
+})();
+</script>
+<link rel="modulepreload" href="/assets/app-3duP3cO.js">
+<link rel="modulepreload" href="/assets/lightbox-jwYpOVl.js">
+<script type="module">import 'app';</script>
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Fixing\u0020AI\u0020Companions\u0020Led\u0020Me\u0020to\u0020Accidentally\u0020Build\u0020a\u0020PID\u0020Controller\u0020for\u0020Language",
+    "description": "How\u0020trying\u0020to\u0020fix\u0020AI\u0020companions\u0020led\u0020to\u0020building\u0020a\u002017K\u0020parameter\u0020homeostatic\u0020agent\u0020\u0028URO\u0029\u0020and\u0020discovering\u0020that\u0020efficient\u0020sequence\u0020modeling\u0020is\u0020essentially\u0020a\u0020PID\u0020controller.",
+    "inLanguage": "en",
+    "datePublished": "2026-03-25T00:00:00+00:00",
+    "wordCount": 1736,
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://aileenkoneko.github.io/media/fixing-ai-companions/featured.webp",
+        "width": 1280,
+        "height": 720
+    },
+    "articleSection": "projects",
+    "keywords": "ai,\u0020architecture,\u0020machine\u002Dlearning",
+    "author": {
+        "@type": "Person",
+        "name": "Aileen Koneko",
+        "url": "https://aileenkoneko.github.io"
+    },
+    "publisher": {
+        "@type": "Person",
+        "name": "Aileen Koneko"
+    },
+    "mainEntityOfPage": "https://aileenkoneko.github.io/blog/fixing-ai-companions/"
+}
+</script>
+</head>
+<body class="locale-en">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="site-header-inner">
+                <div class="site-branding">
+                    <a href="/" class="site-branding__name">Aileen Koneko</a>
+                    <p class="site-branding__tagline"></p>
+                </div>
+                <nav class="site-nav" aria-label="Main navigation">
+                                            
+
+<button class="nav-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="menu">
+    <span class="nav-toggle__bar"></span>
+    <span class="nav-toggle__bar"></span>
+    <span class="nav-toggle__bar"></span>
+</button>
+<ul id="nav-list">
+    <li class="nav-item">
+        <a href="/">Home</a>
+    </li>
+    <li class="nav-item nav-item--active">
+        <a href="/blog" aria-current="page">Blog</a>
+    </li>
+    <li class="nav-item">
+        <a href="/projects/">Projects</a>
+    </li>
+    <li class="nav-item">
+        <a href="/papers/">Papers</a>
+    </li>
+    <li class="nav-item">
+        <a href="/about/">About</a>
+    </li>
+</ul>
+    
+
+
+                                    </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main" id="main-content">
+        <div class="container">
+            <div class="content-layout">
+                <div class="content-main">
+                        <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                            <a href="/">Home</a>
+                    </li>
+                <li class="breadcrumb-item">
+                            <a href="/blog">Blog</a>
+                    </li>
+                <li class="breadcrumb-item">
+                            <a href="/blog/projects/">projects</a>
+                    </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                            Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language
+                    </li>
+            </ol>
+</nav>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+                {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://aileenkoneko.github.io/"
+        },
+                {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://aileenkoneko.github.io/blog/"
+        },
+                {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "projects",
+            "item": "https://aileenkoneko.github.io/blog/projects/"
+        },
+                {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Fixing\u0020AI\u0020Companions\u0020Led\u0020Me\u0020to\u0020Accidentally\u0020Build\u0020a\u0020PID\u0020Controller\u0020for\u0020Language"
+        }
+            ]
+}
+</script>
+
+
+<article class="post" data-pagefind-body>
+    <header class="post-header">
+                <div class="post-header-image">
+            <img src="/media/fixing-ai-companions/featured.webp"
+     srcset="/media/fixing-ai-companions/featured-640w.webp 640w, /media/fixing-ai-companions/featured-960w.webp 960w, /media/fixing-ai-companions/featured.webp 1280w"
+     sizes="(max-width: 768px) 100vw, 800px"
+     alt="Abstract representation of a control system"
+     width="1280"
+     height="720"
+     loading="eager"
+     fetchpriority="high"     >
+
+        </div>
+                <div class="post-header-body">
+                                    <h1 class="post-header__title" data-pagefind-meta="title">Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language</h1>
+            <p class="post-meta">
+                                    <a class="post-meta-category" href="/blog/projects/">projects</a>
+                    <span hidden data-pagefind-meta="category">projects</span>
+                                <span class="post-meta-sep">&bull;</span>                                    <time datetime="2026-03-25" class="post-meta-date">Mar 25, 2026</time>
+                    <span hidden data-pagefind-meta="date">Mar 25, 2026</span>
+                                                <span class="post-meta-sep">&bull;</span>
+                <span class="post-meta-reading-time">9 min read</span>
+            </p>
+                            <span hidden data-pagefind-meta="tags">ai,architecture,machine-learning</span>
+                    </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <p><strong>TL;DR:</strong> Tried to fix AI companions → built 17K param agent with homeostatic drives (URO) → needed better sequences → built K-operators → realized it's a PID controller → matched 10M param models with 250k params. Control theory &gt; cargo-culting biology.</p>
+<hr />
+<p>I tried AI companion apps. They were disappointing — not because they couldn't talk, but because nothing stuck. No real continuity, no persistent personality, no sense that anything mattered beyond the current prompt.</p>
+<p>The failure mode was obvious: these weren't agents with internal state. They were pattern matchers pretending to remember you.</p>
+<blockquote>
+<p>&quot;Fine, I'll build my own.&quot;</p>
+</blockquote>
+<p>Armed with my 2017-era ML knowledge (which should have been a terrible idea), I started anyway.</p>
+<p>Nine weeks later, that decision produced:</p>
+<ul>
+<li>a 17,408 parameter agent that learns grounded language from homeostatic drives (URO),</li>
+<li>a linear-time sequence architecture matching transformers at ~40× fewer parameters (K-operators),</li>
+<li>and the realization that I'd accidentally built a PID controller for language modeling.</li>
+</ul>
+<p>This is how trying to fix AI companions led me there.</p>
+<hr />
+<h2>The Problem: AI Companions Can't Actually Companion<a id="the-problem-ai-companions-cant-actually-companion" href="#the-problem-ai-companions-cant-actually-companion" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>The core issue with AI companions isn't conversational ability — modern LLMs can chat just fine. The problem is <strong>state maintenance</strong>.</p>
+<p>A companion needs to:</p>
+<ul>
+<li>Remember your ongoing situations across days or weeks</li>
+<li>Maintain consistent personality traits and preferences</li>
+<li>Ground responses in accumulated shared context</li>
+<li>Actually care about things (or at least behave as if they do)</li>
+</ul>
+<p>Current approaches fail because they're built on transformer architectures designed for one thing: predict the next token given recent context.</p>
+<p>They have no persistent internal state, no drives, no genuine tracking of what matters. Every conversation starts from a context window and a system prompt.</p>
+<p>Some systems try to patch this with &quot;smarter RAG&quot; — but that just means making the prompt bigger.</p>
+<p>There's no <em>there</em> there.</p>
+<p>This isn't just a sequence modeling problem — it's an <strong>embodiment problem</strong>.</p>
+<p>These systems have no needs, no internal pressures, no reason to remember you beyond statistical correlation. At best, they optimize for &quot;being helpful.&quot; At worst, they optimize for keeping you engaged.</p>
+<p>Neither is the same as actually <em>caring</em>.</p>
+<h2>Building URO: An Agent That Actually Needs Things<a id="building-uro-an-agent-that-actually-needs-things" href="#building-uro-an-agent-that-actually-needs-things" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>I started from neuroscience principles.</p>
+<p><strong>Core idea:</strong> What if the agent had actual homeostatic drives — hunger, thirst, tiredness, fear, pain?
+And what if <strong>speaking had physical consequences</strong>?</p>
+<p>Saying &quot;food&quot; when hungry reduces the hunger drive.
+But speaking costs energy — it increases tiredness and thirst.
+Now language isn't just output. It's <strong>action under constraints</strong>.</p>
+<p><strong>North star:</strong> The brain runs on ~20 watts. Why do I need a nuclear power plant to simulate basic goal-directed behavior?</p>
+<hr />
+<p>The architecture I built (URO — <em>Ouroboros</em>) had:</p>
+<ul>
+<li>6 continuous pressure values ([0,1]): hunger, thirst, tired, fear, cold, pain</li>
+<li>A self-perception system: <em>perceived</em> pressures drift toward <em>actual</em> pressures (interoceptive inference)</li>
+<li>Homeostatic gating: internal state modulates which parts of the network activate</li>
+<li>Grounded vocabulary: 33 words, each tied to pressure relief or state description</li>
+<li>Embodied learning: grounding → imitation → reinforcement learning</li>
+</ul>
+<p><strong>Parameters:</strong> 17,408 total (~70 KB in float32)
+<strong>Training time:</strong> ~10 minutes on a laptop CPU</p>
+<hr />
+<h3>What It Learned<a id="what-it-learned" href="#what-it-learned" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<p>After training, the agent produced utterances like:</p>
+<pre><code>Hungry (0.9):           &quot;hungry want food please&quot;
+See food:               &quot;hungry want food please soon soon&quot;  ← desperation
+Tired (0.9):            &quot;sleep tired&quot;
+Multi-need (H+T):       &quot;sleep tired need food&quot;              ← prioritization
+Low hunger (0.15):      &quot;want food&quot;                          ← minimal expression
+</code></pre>
+<hr />
+<h3>Emergent behaviors I didn't program<a id="emergent-behaviors-i-didnt-program" href="#emergent-behaviors-i-didnt-program" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<ul>
+<li><strong>Politeness:</strong> Uses &quot;please&quot; only under certain high-urgency states</li>
+<li><strong>Urgency marking:</strong> Repeats &quot;soon&quot; when seeing food while hungry</li>
+<li><strong>Energy conservation:</strong> Uses fewer words when drives are low</li>
+<li><strong>Exploitation:</strong> Discovered that repeating &quot;sleep&quot; triggers relief multiple times (yes, it gamed the system)</li>
+</ul>
+<hr />
+<p>The agent wasn't following rules.
+It was <strong>optimizing for survival through communication</strong> — and discovering pragmatic language strategies on its own.</p>
+<p>This worked.
+But URO needed better temporal processing — for both the pressure dynamics and the token sequences...</p>
+<h2>The Auditory Cortex Insight<a id="the-auditory-cortex-insight" href="#the-auditory-cortex-insight" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>I started thinking about how auditory cortex processes sound.</p>
+<p>It doesn't process individual samples one by one.
+It processes <strong>temporal windows</strong> — short chunks of signal treated as a single structure.</p>
+<p>A neuron's input isn't really a scalar.
+It's a <strong>pattern over time</strong>.</p>
+<hr />
+<p><strong>The idea:</strong> What if neurons consumed matrices (temporal windows) instead of vectors (single timesteps)?</p>
+<p>Instead of:</p>
+<ul>
+<li>process → step → process → step</li>
+</ul>
+<p>you get:</p>
+<ul>
+<li>take a window → mix it all at once</li>
+</ul>
+<hr />
+<p>I built this as a K-hierarchy with three layer types:</p>
+<ul>
+<li><strong>K0:</strong> Normalize and scale</li>
+<li><strong>K1:</strong> Feature-space mixing</li>
+<li><strong>K2:</strong> Temporal mixing with learned kernels</li>
+</ul>
+<p>K2 layers apply a learned kernel <code>K_base</code> that mixes information across time in a single operation.</p>
+<p>Unlike attention (which computes <code>softmax(QK^T)V</code>), these kernels are:</p>
+<ul>
+<li>dense</li>
+<li>fixed-size</li>
+<li>and operate over the entire window directly</li>
+</ul>
+<p>No pairwise comparisons. Just structured mixing.</p>
+<hr />
+<p><em>Narrator: I thought this was novel.</em></p>
+<p>It wasn't. Modern ML already does tensor operations like this all the time.</p>
+<p>But coming at it from auditory processing led me to design the mixing differently —
+and that part <strong>did</strong> matter.</p>
+<hr />
+<p>The URO agent with K-operator temporal processing worked better.</p>
+<p>And then the obvious question hit:</p>
+<p>If this handles temporal sequences well…
+what happens if I throw pure language modeling at it?</p>
+<h2>The Language Modeling Detour<a id="the-language-modeling-detour" href="#the-language-modeling-detour" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>I asked ChatGPT:</p>
+<blockquote>
+<p>&quot;Think I could try this on a real language modeling task?&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;If your goal is language modeling, architectures without attention just don't work.&quot;</p>
+</blockquote>
+<p>Maybe.
+Let's find out.</p>
+<hr />
+<p><strong>First training run: loss 1.58</strong>
+(character-level, ~68k parameters — still tiny)</p>
+<p>Wait… that's actually pretty good?</p>
+<hr />
+<p>I iterated:</p>
+<ul>
+<li>Added low-rank feature mixing (rank = 4 turned out sufficient)</li>
+<li>Added gating on <code>K_base</code> (to preserve causal structure)</li>
+<li>Added a learnable α on content mixing</li>
+<li>Fixed the decay formulation</li>
+</ul>
+<hr />
+<p><strong>Final result:</strong>
+<strong>loss 1.46, PPL 4.36 with ~250k parameters</strong></p>
+<hr />
+<p>For reference:</p>
+<ul>
+<li>nanoGPT (standard PyTorch GPT): ~10M parameters</li>
+<li>K-operators: ~250k parameters</li>
+<li><strong>~40× fewer parameters, equivalent performance</strong></li>
+</ul>
+<hr />
+<p>At that point, I assumed it might just be a Shakespeare quirk.</p>
+<p>So I moved to a real benchmark.</p>
+<hr />
+<p><strong>WikiText-2 (SentencePiece, unigram, vocab=8k):</strong>
+<strong>PPL 19.99 ± 0.09</strong></p>
+<p>In line with reported baselines (though comparing numbers across papers is surprisingly inconsistent — if you have clean references, I'd love to see them).</p>
+<hr />
+<p>I published two papers on Zenodo (K-operators v1, v2) and moved on.</p>
+<p>The architecture worked.</p>
+<p>I just didn't fully understand <em>why</em>.</p>
+<h2>The PID Controller Realization<a id="the-pid-controller-realization" href="#the-pid-controller-realization" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>A few weeks later, I started analyzing the learned kernels.</p>
+<hr />
+<p><strong>K_base behavior:</strong>
+I initialized it two ways — learned decay vs uniform random.</p>
+<p>Both converged to the <strong>same final shape</strong>.</p>
+<p>That's a strong signal: there's a <strong>preferred kernel structure</strong> that gradient descent reliably discovers.</p>
+<p>Looking closer, <code>K_base</code> computes weighted differences between positions.</p>
+<p>That's… a <strong>derivative</strong>.
+A measure of how the sequence is changing.</p>
+<hr />
+<p><strong>Decay kernels:</strong>
+The <code>gamma</code> parameters create exponential decay.</p>
+<p>Some channels remember long history (slow decay), others focus on recent context (fast decay).</p>
+<p>That's <strong>integration</strong> — accumulation of past signal over time.</p>
+<hr />
+<p>Then I ran into ROSA (Rapid Online Suffix Automation) in the RWKV Discord.</p>
+<p>It provides direct access to the current input state, not just the accumulated history.</p>
+<p>That's the <strong>proportional</strong> term — response to the current signal.</p>
+<hr />
+<p>At that point it clicked:</p>
+<p><strong>This behaves like a PID controller.</strong></p>
+<ul>
+<li><strong>P (Proportional):</strong> ROSA — direct current input</li>
+<li><strong>I (Integral):</strong> Decay kernels — accumulated history</li>
+<li><strong>D (Derivative):</strong> <code>K_base</code> — rate of change</li>
+</ul>
+<hr />
+<p>PID controllers are everywhere — thermostats, cruise control, robotics.</p>
+<p>They're a <strong>minimal sufficient structure</strong> for stabilizing dynamic systems.</p>
+<hr />
+<h3>Language modeling as control<a id="language-modeling-as-control" href="#language-modeling-as-control" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<ul>
+<li><strong>Input:</strong> sequence history (context)</li>
+<li><strong>Controller:</strong> PID (K-operators)</li>
+<li><strong>Output:</strong> next token prediction</li>
+<li><strong>Error signal:</strong> prediction loss</li>
+</ul>
+<hr />
+<p>This framing explains several things:</p>
+<hr />
+<h3>Why a 1e-2 learning rate works<a id="why-a-1e-2-learning-rate-works" href="#why-a-1e-2-learning-rate-works" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<p>Transformers often destabilize above ~1e-4.</p>
+<p>K-operators train stably at <strong>1e-2</strong>.</p>
+<p>Why?</p>
+<p>Because the dynamics are <strong>constrained</strong>.</p>
+<p>During warmup, a high learning rate explores the gain space aggressively.
+Cosine decay then lets it settle.</p>
+<p>The control structure keeps it from diverging.</p>
+<hr />
+<h3>Why it's parameter efficient<a id="why-its-parameter-efficient" href="#why-its-parameter-efficient" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<p>PID is <strong>minimal structure</strong>.</p>
+<p>You don't need attention's full <code>O(n²)</code> pairwise comparisons.
+You need:</p>
+<ul>
+<li>response to current signal</li>
+<li>accumulation of history</li>
+<li>sensitivity to change</li>
+</ul>
+<p>K-operators implements exactly that.</p>
+<hr />
+<h3>Why it generalizes across tasks<a id="why-it-generalizes-across-tasks" href="#why-it-generalizes-across-tasks" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h3>
+<p>Both WikiText-2 and Shakespeare converge to similar gain configurations.</p>
+<p>Different data. Same structure.</p>
+<p>Because the underlying problem is the same:</p>
+<p><strong>predicting sequences is stabilizing a dynamical system.</strong></p>
+<h2>Connecting the Pieces<a id="connecting-the-pieces" href="#connecting-the-pieces" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>There are two systems here.</p>
+<hr />
+<p><strong>URO (the companion):</strong></p>
+<ul>
+<li>Homeostatic drives create genuine needs</li>
+<li>A gap between <em>perceived</em> and <em>actual</em> state creates error</li>
+<li>That error modulates computation (homeostatic gating)</li>
+</ul>
+<p>This is <strong>predictive coding</strong> — behavior driven by minimizing internal error.</p>
+<hr />
+<p><strong>K-operators (the sequence model):</strong></p>
+<ul>
+<li>Temporal dynamics structured as a PID controller</li>
+<li>Prediction error drives learning</li>
+<li>Feedback stabilizes the system</li>
+</ul>
+<p>This is <strong>control theory</strong> — behavior driven by minimizing output error.</p>
+<hr />
+<p>Different language. Same pattern.</p>
+<hr />
+<p><strong>Both are implementing the same principle:</strong>
+<strong>error-driven adaptive control.</strong></p>
+<p>The brain does this.</p>
+<p>Predictive coding (Friston) is about minimizing prediction error.
+Homeostatic regulation is control theory applied to internal state.</p>
+<hr />
+<p>I set out to build better AI companions by borrowing ideas from biology.</p>
+<p>Along the way, I built a sequence model that behaves like a controller.</p>
+<p>The connection wasn't obvious at first.</p>
+<p>It only clicked once I looked at what the system was actually doing.</p>
+<h2>Why This Matters<a id="why-this-matters" href="#why-this-matters" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>The field keeps asking:</p>
+<blockquote>
+<p>&quot;How does the brain compute?&quot;</p>
+</blockquote>
+<p>Backprop vs Hebbian. Dense vs sparse.</p>
+<p>Mechanisms.</p>
+<hr />
+<p>A better question might be:</p>
+<blockquote>
+<p>&quot;What control problems does the brain solve?&quot;</p>
+</blockquote>
+<p>Prediction error minimization.
+Homeostatic regulation.</p>
+<p>Functions.</p>
+<hr />
+<p>Once you frame it that way, a lot of things simplify.</p>
+<p>You don't need to copy biology literally.
+You need to capture the <em>function</em>.</p>
+<p>Use backprop if it works.
+Use learned kernels instead of attention if they achieve the same objective with less compute.</p>
+<blockquote>
+<p>If the function is right, the mechanism is negotiable.</p>
+</blockquote>
+<hr />
+<p><strong>Results speak:</strong></p>
+<ul>
+<li>URO (~70 KB) produces grounded, need-driven language</li>
+<li>K-operators (~250k params) match ~10M parameter baselines</li>
+</ul>
+<p>Orders of magnitude smaller. Same class of behavior.</p>
+<hr />
+<p>The irony is hard to miss.</p>
+<p>I set out to fix AI companions.</p>
+<p>I ended up with a control-theoretic view of sequence modeling —
+and the realization that engineering and neuroscience are often asking the same questions, just in different languages.</p>
+<h2>What's Next<a id="whats-next" href="#whats-next" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>This is just the starting point.</p>
+<p>Future posts will go deeper into the pieces that made this work:</p>
+<ul>
+<li><strong>K_base:</strong> why it converges, and why it behaves like a derivative</li>
+<li><strong>Decay kernels:</strong> multi-timescale integration in practice</li>
+<li><strong>ROSA integration:</strong> completing the controller</li>
+<li><strong>Training dynamics:</strong> why &quot;beat it with a bat&quot; works</li>
+<li><strong>URO details:</strong> homeostatic control as predictive coding</li>
+</ul>
+<hr />
+<p>The code will be on GitHub (links TBD).
+The papers are on Zenodo (links TBD).</p>
+<hr />
+<p>If you're working on embodied AI, efficient sequence models, or control-theoretic approaches to ML — I'd love to hear from you.</p>
+<p>— <em>Aileen Koneko</em></p>
+
+    </div>
+
+    <footer class="post-footer">
+                    <div class="post-tags-section" data-pagefind-ignore>
+                <span class="post-tags-label">Tags:</span>
+                                    <a href="/tag/ai/" class="tag-link">ai</a>
+                                    <a href="/tag/architecture/" class="tag-link">architecture</a>
+                                    <a href="/tag/machine-learning/" class="tag-link">machine-learning</a>
+                            </div>
+        
+        <div class="share-buttons" aria-label="Share">
+    <span class="share-buttons__label">Share</span>
+
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Faileenkoneko.github.io%2Fblog%2Ffixing-ai-companions%2F&text=Fixing%20AI%20Companions%20Led%20Me%20to%20Accidentally%20Build%20a%20PID%20Controller%20for%20Language"
+       target="_blank" rel="noopener noreferrer"
+       class="share-btn share-btn--x" aria-label="Share on X" title="Share on X">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.26 5.633 5.905-5.633zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+    </a>
+
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faileenkoneko.github.io%2Fblog%2Ffixing-ai-companions%2F"
+       target="_blank" rel="noopener noreferrer"
+       class="share-btn share-btn--linkedin" aria-label="Share on LinkedIn" title="Share on LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+    </a>
+
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faileenkoneko.github.io%2Fblog%2Ffixing-ai-companions%2F"
+       target="_blank" rel="noopener noreferrer"
+       class="share-btn share-btn--facebook" aria-label="Share on Facebook" title="Share on Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+    </a>
+
+    <a href="mailto:?subject=Fixing%20AI%20Companions%20Led%20Me%20to%20Accidentally%20Build%20a%20PID%20Controller%20for%20Language&body=https%3A%2F%2Faileenkoneko.github.io%2Fblog%2Ffixing-ai-companions%2F"
+       class="share-btn share-btn--email" aria-label="Share via email" title="Share via email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+    </a>
+
+    <button type="button" class="share-btn share-btn--copy"
+            data-url="https://aileenkoneko.github.io/blog/fixing-ai-companions/" data-label="Copy link" data-copied="Copied!"
+            aria-label="Copy link" title="Copy link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </svg>
+    </button>
+</div>
+
+    </footer>
+</article>
+
+
+
+                </div>
+                <aside class="content-sidebar">
+                                        <div class="widget widget-search">
+    <h3 class="widget-title">Search</h3>
+    <form action="/search/" method="get" class="search-form">
+        <input type="search" name="q" placeholder="Search…"
+               class="form-control search-input" aria-label="Search">
+        <button type="submit" class="search-submit" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+    </form>
+</div>
+
+                                                            
+<div class="widget widget-recent-posts">
+    <h3 class="widget-title">Recent posts</h3>
+            <div class="post-card-mini">
+    <div class="post-card-mini__body">
+        <a href="/blog/fixing-ai-companions/" class="post-card-mini__title">
+            Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language
+                    </a>
+        <span class="post-card-mini__meta">
+            <span class="meta-category">projects</span><span class="post-meta-sep">&bull;</span>Mar 25, 2026
+        </span>
+    </div>
+</div>
+
+    </div>
+
+<div class="widget widget-categories">
+    <h3 class="widget-title">Categories</h3>
+    <ul>
+                        <li>
+            <a href="/blog/projects/">
+                projects
+                <span class="count">1</span>
+            </a>
+        </li>
+            </ul>
+</div>
+
+<div class="widget widget-tags">
+    <h3 class="widget-title">Tags</h3>
+    <div class="tag-cloud">
+                        <a href="/tag/ai/" class="tag-link" data-count="1">
+            ai
+        </a>
+                        <a href="/tag/architecture/" class="tag-link" data-count="1">
+            architecture
+        </a>
+                        <a href="/tag/machine-learning/" class="tag-link" data-count="1">
+            machine-learning
+        </a>
+            </div>
+</div>
+
+
+                                    </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <span>&copy; 2026 Aileen Koneko</span>
+                <a href="/privacy-policy/">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/code-copy-Pnh7u_-.js" defer></script>
+<script src="/assets/copy-link-BVnSqRK.js" defer></script>
+<script src="/assets/table-of-contents-O2StWJW.js" defer></script>
+
+    <div id="cookie-banner" class="cookie-banner is-hidden">
+    <div class="cookie-banner__inner">
+        <p class="cookie-banner__text">This site uses one functional cookie to remember your consent choice. <a href="/privacy-policy/">Privacy Policy</a></p>
+        <div class="cookie-banner__actions">
+            <button id="cookie-accept" class="cookie-banner__accept">Accept</button>
+            <button id="cookie-dismiss" class="cookie-banner__dismiss" aria-label="Dismiss">&times;</button>
+        </div>
+    </div>
+</div>
+
+    <script src="/assets/cookie-banner-ylUbcZo.js" defer></script>
+    <script src="/assets/nav-toggle-L28YJbh.js" defer></script>
+    
+</body>
+</html>
