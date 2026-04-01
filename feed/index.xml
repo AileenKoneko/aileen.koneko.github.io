@@ -9,8 +9,146 @@
         <description>Writing about AI, machine learning, and ideas from the edges of the field.</description>
         <language>en</language>
         <atom:link href="https://aileenkoneko.github.io/feed/" rel="self" type="application/rss+xml"/>
-                <lastBuildDate>Wed, 25 Mar 2026 00:00:00 +0000</lastBuildDate>
+                <lastBuildDate>Wed, 01 Apr 2026 00:00:00 +0000</lastBuildDate>
                         <item>
+            <title><![CDATA[On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)]]></title>
+            <link>https://aileenkoneko.github.io/blog/building-agi-in-your-basement/</link>
+            <guid isPermaLink="true">https://aileenkoneko.github.io/blog/building-agi-in-your-basement/</guid>
+                        <pubDate>Wed, 01 Apr 2026 00:00:00 +0000</pubDate>
+                        <description><![CDATA[I built an AGI in my basement. It runs on a single RTX 3070, trains in a few hours, and shows emergent general intelligence across multiple domains. It learns from interaction, adapts to new tasks without retraining, and seems to develop internal representations of the world. I think this might be it. …okay, April Fools. I didn&#039;t build AGI. But I keep seeing people who think they&#039;re about to. And …]]></description>
+            <content:encoded><![CDATA[<p>I built an AGI in my basement.</p>
+<p>It runs on a single RTX 3070, trains in a few hours, and shows emergent general intelligence across multiple domains.</p>
+<p>It learns from interaction, adapts to new tasks without retraining, and seems to develop internal representations of the world.</p>
+<p>I think this might be it.</p>
+<p>…okay, <strong>April Fools</strong>.</p>
+<p>I didn't build AGI.</p>
+<p>But I keep seeing people who think they're about to.</p>
+<p>And it's almost always the same pattern:</p>
+<p>people just getting into ML, aiming straight at the hardest possible problem — and burning out before they ever build anything real.</p>
+<p>Not because they lack ability or drive.</p>
+<p>Because they picked something so big and vague that there’s no way to tell if they’re making progress.</p>
+<hr />
+<h2>The Pattern<a id="the-pattern" href="#the-pattern" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>Solo researchers. Nights and weekends. Big vision, zero scope.</p>
+<blockquote>
+<p><em>I'm &quot;solving&quot; intelligence.</em></p>
+</blockquote>
+<p>And what that usually looks like:</p>
+<p>Everything. At once.</p>
+<p>Architecture. Training pipeline. Data. Memory. Reasoning. Agents. Evaluation.</p>
+<p>No boundaries. No clear failure modes. No definition of done.</p>
+<blockquote>
+<p><em>Build the whole thing and hope it works!</em></p>
+</blockquote>
+<p>Just a direction — and constant pressure to chase moving goalposts.</p>
+<hr />
+<h2>Why This Fails<a id="why-this-fails" href="#why-this-fails" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>The problem isn't just that <em>it's hard</em>.</p>
+<p>It's that it's <strong>unbounded</strong>.</p>
+<p>When everything depends on everything else, you lose the ability to reason about your system.</p>
+<p>You don't know:</p>
+<ul>
+<li>what's working</li>
+<li>what's broken</li>
+<li>what to fix next</li>
+</ul>
+<p>So you start guessing.</p>
+<p>Tweaking things randomly. Rewriting parts. Switching approaches.</p>
+<p>Progress feels inconsistent. Then it stalls.</p>
+<p>And because the goal was vague enough, it feels like <em>you</em> failed.</p>
+<p>You didn't.</p>
+<p><strong>The scope did</strong>.</p>
+<p>I’m not immune to this either.</p>
+<p>I asked the same big questions.</p>
+<p>What saved me was stopping trying to <em>answer them directly</em>.</p>
+<p>And instead breaking them down into <em>small things I could actually build and test</em>.</p>
+<hr />
+<h2>What Actually Works<a id="what-actually-works" href="#what-actually-works" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>The only things that consistently work are small enough to fail clearly.</p>
+<p>A single capability.</p>
+<p>A single question.</p>
+<p>Something you can build, test, and understand in weeks — not months.</p>
+<p>Not:</p>
+<blockquote>
+<p>&quot;recreate human-level intelligence on my laptop&quot;</p>
+</blockquote>
+<p>But:</p>
+<blockquote>
+<p>&quot;make this one thing behave the way I want&quot;</p>
+</blockquote>
+<p>That's where feedback exists.</p>
+<p>That's where learning happens.</p>
+<hr />
+<h2>Reframe<a id="reframe" href="#reframe" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>&quot;Build AGI&quot; is not a project.</p>
+<p>It's a <strong>direction</strong>.</p>
+<p>Treating it like a project guarantees you'll grind yourself into the ground.</p>
+<hr />
+<h2>A Better Loop<a id="a-better-loop" href="#a-better-loop" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>If you actually want to make progress:</p>
+<ol>
+<li>Pick one capability</li>
+<li>Define what success looks like</li>
+<li>Build the smallest version that could possibly work</li>
+<li>Observe what breaks</li>
+<li>Repeat</li>
+</ol>
+<p>That's it.</p>
+<p>Not glamorous. Not impressive.</p>
+<p>But it works.</p>
+<hr />
+<h2>The Paradox<a id="the-paradox" href="#the-paradox" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>If you work on small, concrete problems long enough, something interesting happens:</p>
+<p>They start to connect.</p>
+<p>Patterns repeat.</p>
+<p>Ideas transfer.</p>
+<p>And suddenly you understand more about &quot;intelligence&quot; than you would from chasing it directly.</p>
+<p>Not because you aimed for this <strong>one big thing</strong>.</p>
+<p>But because you kept finishing things.</p>
+<hr />
+<h2>The Field Needs More Small Work<a id="the-field-needs-more-small-work" href="#the-field-needs-more-small-work" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>We don't need more big proclamations.</p>
+<p>We need:</p>
+<ul>
+<li>systems that actually run</li>
+<li>models that are understandable</li>
+<li>agents that teach us something</li>
+<li>things that do what they need to do — <em>good enough</em> — without burning resources</li>
+</ul>
+<p>Small things. Finished things. Things that fail clearly.</p>
+<p>Build the small thing.
+Make it work.
+Understand it.
+Share it.</p>
+<p>That's how progress happens.</p>
+<hr />
+<h2>Just Start Smaller<a id="just-start-smaller" href="#just-start-smaller" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>You're not going to build AGI in your basement.</p>
+<p>But you <em>can</em> build something real.</p>
+<p>Something that works.</p>
+<p>Something that teaches you something.</p>
+<p>There's a line I keep coming back to:</p>
+<blockquote>
+<p><em>&quot;Sucking at something is the first step towards being sorta good at something.&quot;</em></p>
+</blockquote>
+<p>Most people try to skip that phase.</p>
+<p>Which is why they never get past it.</p>
+<p>So don't try to build everything.</p>
+<p>Pick one thing.</p>
+<p>Make it work.</p>
+<p>Then build the next thing with more understanding than the last :3</p>
+<hr />
+<p>— <em>Aileen Koneko</em></p>
+]]></content:encoded>
+                        <media:content url="https://aileenkoneko.github.io/media/building-agi-in-your-basement/featured.webp" medium="image" type="image/webp" width="1280" height="720"/>
+                                    <category>opinion</category>
+                                    <category>ai</category>
+                        <category>machine-learning</category>
+                        <category>systems</category>
+                        <category>learning</category>
+                        <category>opinion</category>
+                    </item>
+                <item>
             <title><![CDATA[Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language]]></title>
             <link>https://aileenkoneko.github.io/blog/fixing-ai-companions/</link>
             <guid isPermaLink="true">https://aileenkoneko.github.io/blog/fixing-ai-companions/</guid>
@@ -33,7 +171,8 @@
 <p>This is how trying to fix AI companions led me there.</p>
 <hr />
 <h2>The Problem: AI Companions Can't Actually Companion<a id="the-problem-ai-companions-cant-actually-companion" href="#the-problem-ai-companions-cant-actually-companion" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
-<p>The core issue with AI companions isn't conversational ability — modern LLMs can chat just fine. The problem is <strong>state maintenance</strong>.</p>
+<p>The core issue with AI companions isn't conversational ability — modern LLMs can chat just fine.</p>
+<p>The problem is <strong>state</strong>.</p>
 <p>A companion needs to:</p>
 <ul>
 <li>Remember your ongoing situations across days or weeks</li>
@@ -41,12 +180,16 @@
 <li>Ground responses in accumulated shared context</li>
 <li>Actually care about things (or at least behave as if they do)</li>
 </ul>
-<p>Current approaches fail because they're built on transformer architectures designed for one thing: predict the next token given recent context.</p>
-<p>They have no persistent internal state, no drives, no genuine tracking of what matters. Every conversation starts from a context window and a system prompt.</p>
-<p>Some systems try to patch this with &quot;smarter RAG&quot; — but that just means making the prompt bigger.</p>
-<p>There's no <em>there</em> there.</p>
-<p>This isn't just a sequence modeling problem — it's an <strong>embodiment problem</strong>.</p>
-<p>These systems have no needs, no internal pressures, no reason to remember you beyond statistical correlation. At best, they optimize for &quot;being helpful.&quot; At worst, they optimize for keeping you engaged.</p>
+<p>Current approaches struggle because they’re built around next-token prediction over a bounded context window.</p>
+<p>That’s great for generating responses.</p>
+<p>But it doesn’t give you persistent state, internal drives, or any notion of what matters beyond the current interaction.</p>
+<p>Every conversation effectively starts from a context window and a system prompt.</p>
+<p>Some systems try to patch this with &quot;smarter memory/identity retrieval&quot; — but that mostly means making the prompt bigger.</p>
+<p>There’s no <em>there</em> there.</p>
+<p>This isn’t just a sequence modeling problem — it’s an <strong>embodiment problem</strong>.</p>
+<p>These systems have no needs, no internal pressures, no reason to remember you beyond statistical correlation.</p>
+<p>At best, they optimize for being <em>helpful</em>.<br />
+At worst, they optimize for keeping you <em>engaged</em>.</p>
 <p>Neither is the same as actually <em>caring</em>.</p>
 <h2>Building URO: An Agent That Actually Needs Things<a id="building-uro-an-agent-that-actually-needs-things" href="#building-uro-an-agent-that-actually-needs-things" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
 <p>I started from neuroscience principles.</p>
@@ -164,13 +307,13 @@ Let's find out.</p>
 </ul>
 <hr />
 <p>At that point, I assumed it might just be a Shakespeare quirk.</p>
-<p>So I moved to a real benchmark.</p>
+<p>So I moved to a bigger benchmark.</p>
 <hr />
 <p><strong>WikiText-2 (SentencePiece, unigram, vocab=8k):</strong>
 <strong>PPL 19.99 ± 0.09</strong></p>
 <p>In line with reported baselines (though comparing numbers across papers is surprisingly inconsistent — if you have clean references, I'd love to see them).</p>
 <hr />
-<p>I published two papers on Zenodo (K-operators v1, v2) and moved on.</p>
+<p>I reported my findings on Zenodo and moved on.</p>
 <p>The architecture worked.</p>
 <p>I just didn't fully understand <em>why</em>.</p>
 <h2>The PID Controller Realization<a id="the-pid-controller-realization" href="#the-pid-controller-realization" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
@@ -189,9 +332,10 @@ The <code>gamma</code> parameters create exponential decay.</p>
 <p>Some channels remember long history (slow decay), others focus on recent context (fast decay).</p>
 <p>That's <strong>integration</strong> — accumulation of past signal over time.</p>
 <hr />
-<p>Then I ran into ROSA (Rapid Online Suffix Automation) in the RWKV Discord.</p>
-<p>It provides direct access to the current input state, not just the accumulated history.</p>
-<p>That's the <strong>proportional</strong> term — response to the current signal.</p>
+<p>Then I ran into ROSA (<a rel="nofollow noopener noreferrer" target="_blank" href="https://github.com/BlinkDL/RWKV-LM/tree/main/RWKV-v8">Rapid Online Suffix Automaton</a>) in the RWKV Discord.</p>
+<p>Instead of wiring it at the input as in the original formulation, I injected it directly into K2 layers behind a gating mechanism.</p>
+<p>It exposes the current input state, not just accumulated history.</p>
+<p>That’s the <strong>proportional</strong> term — response to the current signal.</p>
 <hr />
 <p>At that point it clicked:</p>
 <p><strong>This behaves like a PID controller.</strong></p>
@@ -316,9 +460,6 @@ and the realization that engineering and neuroscience are often asking the same 
 <li><strong>Training dynamics:</strong> why &quot;beat it with a bat&quot; works</li>
 <li><strong>URO details:</strong> homeostatic control as predictive coding</li>
 </ul>
-<hr />
-<p>The code will be on GitHub (links TBD).
-The papers are on Zenodo (links TBD).</p>
 <hr />
 <p>If you're working on embodied AI, efficient sequence models, or control-theoretic approaches to ML — I'd love to hear from you.</p>
 <p>— <em>Aileen Koneko</em></p>

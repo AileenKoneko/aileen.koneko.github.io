@@ -40,7 +40,7 @@
     <link rel="alternate" type="application/rss+xml" title="Aileen Koneko RSS" href="/feed/">
         
             
-<link rel="stylesheet" href="/assets/styles/app-5SSPEle.css">
+<link rel="stylesheet" href="/assets/styles/app-f9fyJBw.css">
 <script type="importmap">
 {
     "imports": {
@@ -70,7 +70,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     "description": "How\u0020trying\u0020to\u0020fix\u0020AI\u0020companions\u0020led\u0020to\u0020building\u0020a\u002017K\u0020parameter\u0020homeostatic\u0020agent\u0020\u0028URO\u0029\u0020and\u0020discovering\u0020that\u0020efficient\u0020sequence\u0020modeling\u0020is\u0020essentially\u0020a\u0020PID\u0020controller.",
     "inLanguage": "en",
     "datePublished": "2026-03-25T00:00:00+00:00",
-    "wordCount": 1736,
+    "wordCount": 1748,
     "image": {
         "@type": "ImageObject",
         "url": "https://aileenkoneko.github.io/media/fixing-ai-companions/featured.webp",
@@ -115,7 +115,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <a href="/">Home</a>
     </li>
     <li class="nav-item nav-item--active">
-        <a href="/blog" aria-current="page">Blog</a>
+        <a href="/blog/" aria-current="page">Blog</a>
     </li>
     <li class="nav-item">
         <a href="/projects/">Projects</a>
@@ -145,7 +145,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                             <a href="/">Home</a>
                     </li>
                 <li class="breadcrumb-item">
-                            <a href="/blog">Blog</a>
+                            <a href="/blog/">Blog</a>
                     </li>
                 <li class="breadcrumb-item">
                             <a href="/blog/projects/">projects</a>
@@ -235,7 +235,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <p>This is how trying to fix AI companions led me there.</p>
 <hr />
 <h2>The Problem: AI Companions Can't Actually Companion<a id="the-problem-ai-companions-cant-actually-companion" href="#the-problem-ai-companions-cant-actually-companion" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
-<p>The core issue with AI companions isn't conversational ability — modern LLMs can chat just fine. The problem is <strong>state maintenance</strong>.</p>
+<p>The core issue with AI companions isn't conversational ability — modern LLMs can chat just fine.</p>
+<p>The problem is <strong>state</strong>.</p>
 <p>A companion needs to:</p>
 <ul>
 <li>Remember your ongoing situations across days or weeks</li>
@@ -243,12 +244,16 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <li>Ground responses in accumulated shared context</li>
 <li>Actually care about things (or at least behave as if they do)</li>
 </ul>
-<p>Current approaches fail because they're built on transformer architectures designed for one thing: predict the next token given recent context.</p>
-<p>They have no persistent internal state, no drives, no genuine tracking of what matters. Every conversation starts from a context window and a system prompt.</p>
-<p>Some systems try to patch this with &quot;smarter RAG&quot; — but that just means making the prompt bigger.</p>
-<p>There's no <em>there</em> there.</p>
-<p>This isn't just a sequence modeling problem — it's an <strong>embodiment problem</strong>.</p>
-<p>These systems have no needs, no internal pressures, no reason to remember you beyond statistical correlation. At best, they optimize for &quot;being helpful.&quot; At worst, they optimize for keeping you engaged.</p>
+<p>Current approaches struggle because they’re built around next-token prediction over a bounded context window.</p>
+<p>That’s great for generating responses.</p>
+<p>But it doesn’t give you persistent state, internal drives, or any notion of what matters beyond the current interaction.</p>
+<p>Every conversation effectively starts from a context window and a system prompt.</p>
+<p>Some systems try to patch this with &quot;smarter memory/identity retrieval&quot; — but that mostly means making the prompt bigger.</p>
+<p>There’s no <em>there</em> there.</p>
+<p>This isn’t just a sequence modeling problem — it’s an <strong>embodiment problem</strong>.</p>
+<p>These systems have no needs, no internal pressures, no reason to remember you beyond statistical correlation.</p>
+<p>At best, they optimize for being <em>helpful</em>.<br />
+At worst, they optimize for keeping you <em>engaged</em>.</p>
 <p>Neither is the same as actually <em>caring</em>.</p>
 <h2>Building URO: An Agent That Actually Needs Things<a id="building-uro-an-agent-that-actually-needs-things" href="#building-uro-an-agent-that-actually-needs-things" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
 <p>I started from neuroscience principles.</p>
@@ -366,13 +371,13 @@ Let's find out.</p>
 </ul>
 <hr />
 <p>At that point, I assumed it might just be a Shakespeare quirk.</p>
-<p>So I moved to a real benchmark.</p>
+<p>So I moved to a bigger benchmark.</p>
 <hr />
 <p><strong>WikiText-2 (SentencePiece, unigram, vocab=8k):</strong>
 <strong>PPL 19.99 ± 0.09</strong></p>
 <p>In line with reported baselines (though comparing numbers across papers is surprisingly inconsistent — if you have clean references, I'd love to see them).</p>
 <hr />
-<p>I published two papers on Zenodo (K-operators v1, v2) and moved on.</p>
+<p>I reported my findings on Zenodo and moved on.</p>
 <p>The architecture worked.</p>
 <p>I just didn't fully understand <em>why</em>.</p>
 <h2>The PID Controller Realization<a id="the-pid-controller-realization" href="#the-pid-controller-realization" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
@@ -391,9 +396,10 @@ The <code>gamma</code> parameters create exponential decay.</p>
 <p>Some channels remember long history (slow decay), others focus on recent context (fast decay).</p>
 <p>That's <strong>integration</strong> — accumulation of past signal over time.</p>
 <hr />
-<p>Then I ran into ROSA (Rapid Online Suffix Automation) in the RWKV Discord.</p>
-<p>It provides direct access to the current input state, not just the accumulated history.</p>
-<p>That's the <strong>proportional</strong> term — response to the current signal.</p>
+<p>Then I ran into ROSA (<a rel="nofollow noopener noreferrer" target="_blank" href="https://github.com/BlinkDL/RWKV-LM/tree/main/RWKV-v8">Rapid Online Suffix Automaton</a>) in the RWKV Discord.</p>
+<p>Instead of wiring it at the input as in the original formulation, I injected it directly into K2 layers behind a gating mechanism.</p>
+<p>It exposes the current input state, not just accumulated history.</p>
+<p>That’s the <strong>proportional</strong> term — response to the current signal.</p>
 <hr />
 <p>At that point it clicked:</p>
 <p><strong>This behaves like a PID controller.</strong></p>
@@ -519,9 +525,6 @@ and the realization that engineering and neuroscience are often asking the same 
 <li><strong>URO details:</strong> homeostatic control as predictive coding</li>
 </ul>
 <hr />
-<p>The code will be on GitHub (links TBD).
-The papers are on Zenodo (links TBD).</p>
-<hr />
 <p>If you're working on embodied AI, efficient sequence models, or control-theoretic approaches to ML — I'd love to hear from you.</p>
 <p>— <em>Aileen Koneko</em></p>
 
@@ -583,8 +586,31 @@ The papers are on Zenodo (links TBD).</p>
     </footer>
 </article>
 
+<nav class="post-navigation" aria-label="Post navigation" data-pagefind-ignore>
+            <div class="post-navigation__item post-navigation__item--empty"></div>
+                <a href="/blog/building-agi-in-your-basement/" class="post-navigation__item post-navigation__item--next">
+            <span class="post-navigation__label">Next →</span>
+            <span class="post-navigation__title">On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)</span>
+        </a>
+    </nav>
 
 
+<section class="related-posts" data-pagefind-ignore>
+    <h2 class="related-posts__heading">Related Posts</h2>
+    <div class="related-posts__grid">
+                    <div class="post-card-mini">
+    <div class="post-card-mini__body">
+        <a href="/blog/building-agi-in-your-basement/" class="post-card-mini__title">
+            On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)
+                    </a>
+        <span class="post-card-mini__meta">
+            <span class="meta-category">opinion</span><span class="post-meta-sep">&bull;</span>Apr 01, 2026
+        </span>
+    </div>
+</div>
+
+            </div>
+</section>
                 </div>
                 <aside class="content-sidebar">
                                         <div class="widget widget-search">
@@ -603,6 +629,17 @@ The papers are on Zenodo (links TBD).</p>
     <h3 class="widget-title">Recent posts</h3>
             <div class="post-card-mini">
     <div class="post-card-mini__body">
+        <a href="/blog/building-agi-in-your-basement/" class="post-card-mini__title">
+            On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)
+                    </a>
+        <span class="post-card-mini__meta">
+            <span class="meta-category">opinion</span><span class="post-meta-sep">&bull;</span>Apr 01, 2026
+        </span>
+    </div>
+</div>
+
+            <div class="post-card-mini">
+    <div class="post-card-mini__body">
         <a href="/blog/fixing-ai-companions/" class="post-card-mini__title">
             Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language
                     </a>
@@ -618,6 +655,12 @@ The papers are on Zenodo (links TBD).</p>
     <h3 class="widget-title">Categories</h3>
     <ul>
                         <li>
+            <a href="/blog/opinion/">
+                opinion
+                <span class="count">1</span>
+            </a>
+        </li>
+                        <li>
             <a href="/blog/projects/">
                 projects
                 <span class="count">1</span>
@@ -629,14 +672,23 @@ The papers are on Zenodo (links TBD).</p>
 <div class="widget widget-tags">
     <h3 class="widget-title">Tags</h3>
     <div class="tag-cloud">
-                        <a href="/tag/ai/" class="tag-link" data-count="1">
+                        <a href="/tag/ai/" class="tag-link" data-count="2">
             ai
+        </a>
+                        <a href="/tag/machine-learning/" class="tag-link" data-count="2">
+            machine-learning
         </a>
                         <a href="/tag/architecture/" class="tag-link" data-count="1">
             architecture
         </a>
-                        <a href="/tag/machine-learning/" class="tag-link" data-count="1">
-            machine-learning
+                        <a href="/tag/learning/" class="tag-link" data-count="1">
+            learning
+        </a>
+                        <a href="/tag/opinion/" class="tag-link" data-count="1">
+            opinion
+        </a>
+                        <a href="/tag/systems/" class="tag-link" data-count="1">
+            systems
         </a>
             </div>
 </div>

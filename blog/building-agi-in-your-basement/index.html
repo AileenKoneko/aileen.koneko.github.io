@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-locales="en" data-default-locale="en" data-code-copy-label="copy" data-code-copied-label="copied!" data-code-copy-aria="Copy code" data-toc-label="Table of Contents">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t) | Aileen Koneko</title>
+    <meta name="description" content="I built an AGI in my basement — just kidding. Most people don’t fail at ML because it’s hard, but because they start with problems that can’t be finished.">
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1">    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+                                                    <link rel="alternate" hreflang="en" href="https://aileenkoneko.github.io/blog/building-agi-in-your-basement/">
+                                        <link rel="alternate" hreflang="x-default" href="https://aileenkoneko.github.io/blog/building-agi-in-your-basement/">
+                        
+            <link rel="preload" href="/assets/locale-redirect-fz3NwSc.js" as="script">
+    <script src="/assets/locale-redirect-fz3NwSc.js"></script>
+    
+        <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Aileen Koneko">
+    <meta property="og:title" content="On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)">
+    <meta property="og:description" content="I built an AGI in my basement — just kidding. Most people don’t fail at ML because it’s hard, but because they start with problems that can’t be finished.">
+                    <meta property="og:image" content="https://aileenkoneko.github.io/media/building-agi-in-your-basement/featured.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:url" content="https://aileenkoneko.github.io/blog/building-agi-in-your-basement/">
+    <meta property="og:locale" content="en_US">
+                <meta property="article:published_time" content="2026-04-01T00:00:00+00:00">
+<meta property="article:author" content="https://aileenkoneko.github.io/about/">
+<meta property="article:section" content="opinion">
+<meta property="article:tag" content="ai">
+<meta property="article:tag" content="machine-learning">
+<meta property="article:tag" content="systems">
+<meta property="article:tag" content="learning">
+<meta property="article:tag" content="opinion">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)">
+    <meta name="twitter:description" content="I built an AGI in my basement — just kidding. Most people don’t fail at ML because it’s hard, but because they start with problems that can’t be finished.">
+    <meta name="twitter:image" content="https://aileenkoneko.github.io/media/building-agi-in-your-basement/featured.webp">
+
+    <link rel="canonical" href="https://aileenkoneko.github.io/blog/building-agi-in-your-basement/">
+    <link rel="alternate" type="application/rss+xml" title="Aileen Koneko RSS" href="/feed/">
+        
+            
+<link rel="stylesheet" href="/assets/styles/app-f9fyJBw.css">
+<script type="importmap">
+{
+    "imports": {
+        "app": "/assets/app-3duP3cO.js",
+        "/assets/styles/app.css": "data:application/javascript,",
+        "/assets/lightbox.js": "/assets/lightbox-jwYpOVl.js"
+    }
+}
+</script><script>
+if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (function () {
+    const script = document.createElement('script');
+    script.src = 'https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js';
+    script.setAttribute('crossorigin', 'anonymous');
+    script.setAttribute('integrity', 'sha384-ie1x72Xck445i0j4SlNJ5W5iGeL3Dpa0zD48MZopgWsjNB/lt60SuG1iduZGNnJn');
+    document.head.appendChild(script);
+})();
+</script>
+<link rel="modulepreload" href="/assets/app-3duP3cO.js">
+<link rel="modulepreload" href="/assets/lightbox-jwYpOVl.js">
+<script type="module">import 'app';</script>
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "On\u0020Building\u0020AGI\u0020in\u0020Your\u0020Basement\u0020\u0028And\u0020Why\u0020You\u0020Probably\u0020Shouldn\u0027t\u0029",
+    "description": "I\u0020built\u0020an\u0020AGI\u0020in\u0020my\u0020basement\u0020\u2014\u0020just\u0020kidding.\u0020Most\u0020people\u0020don\u2019t\u0020fail\u0020at\u0020ML\u0020because\u0020it\u2019s\u0020hard,\u0020but\u0020because\u0020they\u0020start\u0020with\u0020problems\u0020that\u0020can\u2019t\u0020be\u0020finished.",
+    "inLanguage": "en",
+    "datePublished": "2026-04-01T00:00:00+00:00",
+    "wordCount": 624,
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://aileenkoneko.github.io/media/building-agi-in-your-basement/featured.webp",
+        "width": 1280,
+        "height": 720
+    },
+    "articleSection": "opinion",
+    "keywords": "ai,\u0020machine\u002Dlearning,\u0020systems,\u0020learning,\u0020opinion",
+    "author": {
+        "@type": "Person",
+        "name": "Aileen Koneko",
+        "url": "https://aileenkoneko.github.io"
+    },
+    "publisher": {
+        "@type": "Person",
+        "name": "Aileen Koneko"
+    },
+    "mainEntityOfPage": "https://aileenkoneko.github.io/blog/building-agi-in-your-basement/"
+}
+</script>
+</head>
+<body class="locale-en">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="site-header-inner">
+                <div class="site-branding">
+                    <a href="/" class="site-branding__name">Aileen Koneko</a>
+                    <p class="site-branding__tagline"></p>
+                </div>
+                <nav class="site-nav" aria-label="Main navigation">
+                                            
+
+<button class="nav-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="menu">
+    <span class="nav-toggle__bar"></span>
+    <span class="nav-toggle__bar"></span>
+    <span class="nav-toggle__bar"></span>
+</button>
+<ul id="nav-list">
+    <li class="nav-item">
+        <a href="/">Home</a>
+    </li>
+    <li class="nav-item nav-item--active">
+        <a href="/blog/" aria-current="page">Blog</a>
+    </li>
+    <li class="nav-item">
+        <a href="/projects/">Projects</a>
+    </li>
+    <li class="nav-item">
+        <a href="/papers/">Papers</a>
+    </li>
+    <li class="nav-item">
+        <a href="/about/">About</a>
+    </li>
+</ul>
+    
+
+
+                                    </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main" id="main-content">
+        <div class="container">
+            <div class="content-layout">
+                <div class="content-main">
+                        <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                            <a href="/">Home</a>
+                    </li>
+                <li class="breadcrumb-item">
+                            <a href="/blog/">Blog</a>
+                    </li>
+                <li class="breadcrumb-item">
+                            <a href="/blog/opinion/">opinion</a>
+                    </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                            On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)
+                    </li>
+            </ol>
+</nav>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+                {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://aileenkoneko.github.io/"
+        },
+                {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://aileenkoneko.github.io/blog/"
+        },
+                {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "opinion",
+            "item": "https://aileenkoneko.github.io/blog/opinion/"
+        },
+                {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "On\u0020Building\u0020AGI\u0020in\u0020Your\u0020Basement\u0020\u0028And\u0020Why\u0020You\u0020Probably\u0020Shouldn\u0027t\u0029"
+        }
+            ]
+}
+</script>
+
+
+<article class="post" data-pagefind-body>
+    <header class="post-header">
+                <div class="post-header-image">
+            <img src="/media/building-agi-in-your-basement/featured.webp"
+     srcset="/media/building-agi-in-your-basement/featured-640w.webp 640w, /media/building-agi-in-your-basement/featured-960w.webp 960w, /media/building-agi-in-your-basement/featured.webp 1280w"
+     sizes="(max-width: 768px) 100vw, 800px"
+     alt="A lit PC on a desk in a basement"
+     width="1280"
+     height="720"
+     loading="eager"
+     fetchpriority="high"     >
+
+        </div>
+                <div class="post-header-body">
+                                    <h1 class="post-header__title" data-pagefind-meta="title">On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)</h1>
+            <p class="post-meta">
+                                    <a class="post-meta-category" href="/blog/opinion/">opinion</a>
+                    <span hidden data-pagefind-meta="category">opinion</span>
+                                <span class="post-meta-sep">&bull;</span>                                    <time datetime="2026-04-01" class="post-meta-date">Apr 01, 2026</time>
+                    <span hidden data-pagefind-meta="date">Apr 01, 2026</span>
+                                                <span class="post-meta-sep">&bull;</span>
+                <span class="post-meta-reading-time">4 min read</span>
+            </p>
+                            <span hidden data-pagefind-meta="tags">ai,machine-learning,systems,learning,opinion</span>
+                    </div>
+    </header>
+
+    
+
+    <div class="post-body">
+        <p>I built an AGI in my basement.</p>
+<p>It runs on a single RTX 3070, trains in a few hours, and shows emergent general intelligence across multiple domains.</p>
+<p>It learns from interaction, adapts to new tasks without retraining, and seems to develop internal representations of the world.</p>
+<p>I think this might be it.</p>
+<p>…okay, <strong>April Fools</strong>.</p>
+<p>I didn't build AGI.</p>
+<p>But I keep seeing people who think they're about to.</p>
+<p>And it's almost always the same pattern:</p>
+<p>people just getting into ML, aiming straight at the hardest possible problem — and burning out before they ever build anything real.</p>
+<p>Not because they lack ability or drive.</p>
+<p>Because they picked something so big and vague that there’s no way to tell if they’re making progress.</p>
+<hr />
+<h2>The Pattern<a id="the-pattern" href="#the-pattern" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>Solo researchers. Nights and weekends. Big vision, zero scope.</p>
+<blockquote>
+<p><em>I'm &quot;solving&quot; intelligence.</em></p>
+</blockquote>
+<p>And what that usually looks like:</p>
+<p>Everything. At once.</p>
+<p>Architecture. Training pipeline. Data. Memory. Reasoning. Agents. Evaluation.</p>
+<p>No boundaries. No clear failure modes. No definition of done.</p>
+<blockquote>
+<p><em>Build the whole thing and hope it works!</em></p>
+</blockquote>
+<p>Just a direction — and constant pressure to chase moving goalposts.</p>
+<hr />
+<h2>Why This Fails<a id="why-this-fails" href="#why-this-fails" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>The problem isn't just that <em>it's hard</em>.</p>
+<p>It's that it's <strong>unbounded</strong>.</p>
+<p>When everything depends on everything else, you lose the ability to reason about your system.</p>
+<p>You don't know:</p>
+<ul>
+<li>what's working</li>
+<li>what's broken</li>
+<li>what to fix next</li>
+</ul>
+<p>So you start guessing.</p>
+<p>Tweaking things randomly. Rewriting parts. Switching approaches.</p>
+<p>Progress feels inconsistent. Then it stalls.</p>
+<p>And because the goal was vague enough, it feels like <em>you</em> failed.</p>
+<p>You didn't.</p>
+<p><strong>The scope did</strong>.</p>
+<p>I’m not immune to this either.</p>
+<p>I asked the same big questions.</p>
+<p>What saved me was stopping trying to <em>answer them directly</em>.</p>
+<p>And instead breaking them down into <em>small things I could actually build and test</em>.</p>
+<hr />
+<h2>What Actually Works<a id="what-actually-works" href="#what-actually-works" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>The only things that consistently work are small enough to fail clearly.</p>
+<p>A single capability.</p>
+<p>A single question.</p>
+<p>Something you can build, test, and understand in weeks — not months.</p>
+<p>Not:</p>
+<blockquote>
+<p>&quot;recreate human-level intelligence on my laptop&quot;</p>
+</blockquote>
+<p>But:</p>
+<blockquote>
+<p>&quot;make this one thing behave the way I want&quot;</p>
+</blockquote>
+<p>That's where feedback exists.</p>
+<p>That's where learning happens.</p>
+<hr />
+<h2>Reframe<a id="reframe" href="#reframe" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>&quot;Build AGI&quot; is not a project.</p>
+<p>It's a <strong>direction</strong>.</p>
+<p>Treating it like a project guarantees you'll grind yourself into the ground.</p>
+<hr />
+<h2>A Better Loop<a id="a-better-loop" href="#a-better-loop" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>If you actually want to make progress:</p>
+<ol>
+<li>Pick one capability</li>
+<li>Define what success looks like</li>
+<li>Build the smallest version that could possibly work</li>
+<li>Observe what breaks</li>
+<li>Repeat</li>
+</ol>
+<p>That's it.</p>
+<p>Not glamorous. Not impressive.</p>
+<p>But it works.</p>
+<hr />
+<h2>The Paradox<a id="the-paradox" href="#the-paradox" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>If you work on small, concrete problems long enough, something interesting happens:</p>
+<p>They start to connect.</p>
+<p>Patterns repeat.</p>
+<p>Ideas transfer.</p>
+<p>And suddenly you understand more about &quot;intelligence&quot; than you would from chasing it directly.</p>
+<p>Not because you aimed for this <strong>one big thing</strong>.</p>
+<p>But because you kept finishing things.</p>
+<hr />
+<h2>The Field Needs More Small Work<a id="the-field-needs-more-small-work" href="#the-field-needs-more-small-work" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>We don't need more big proclamations.</p>
+<p>We need:</p>
+<ul>
+<li>systems that actually run</li>
+<li>models that are understandable</li>
+<li>agents that teach us something</li>
+<li>things that do what they need to do — <em>good enough</em> — without burning resources</li>
+</ul>
+<p>Small things. Finished things. Things that fail clearly.</p>
+<p>Build the small thing.
+Make it work.
+Understand it.
+Share it.</p>
+<p>That's how progress happens.</p>
+<hr />
+<h2>Just Start Smaller<a id="just-start-smaller" href="#just-start-smaller" class="heading-anchor" aria-hidden="true" title="Permalink">#</a></h2>
+<p>You're not going to build AGI in your basement.</p>
+<p>But you <em>can</em> build something real.</p>
+<p>Something that works.</p>
+<p>Something that teaches you something.</p>
+<p>There's a line I keep coming back to:</p>
+<blockquote>
+<p><em>&quot;Sucking at something is the first step towards being sorta good at something.&quot;</em></p>
+</blockquote>
+<p>Most people try to skip that phase.</p>
+<p>Which is why they never get past it.</p>
+<p>So don't try to build everything.</p>
+<p>Pick one thing.</p>
+<p>Make it work.</p>
+<p>Then build the next thing with more understanding than the last :3</p>
+<hr />
+<p>— <em>Aileen Koneko</em></p>
+
+    </div>
+
+    <footer class="post-footer">
+                    <div class="post-tags-section" data-pagefind-ignore>
+                <span class="post-tags-label">Tags:</span>
+                                    <a href="/tag/ai/" class="tag-link">ai</a>
+                                    <a href="/tag/machine-learning/" class="tag-link">machine-learning</a>
+                                    <a href="/tag/systems/" class="tag-link">systems</a>
+                                    <a href="/tag/learning/" class="tag-link">learning</a>
+                                    <a href="/tag/opinion/" class="tag-link">opinion</a>
+                            </div>
+        
+        <div class="share-buttons" aria-label="Share">
+    <span class="share-buttons__label">Share</span>
+
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Faileenkoneko.github.io%2Fblog%2Fbuilding-agi-in-your-basement%2F&text=On%20Building%20AGI%20in%20Your%20Basement%20%28And%20Why%20You%20Probably%20Shouldn%27t%29"
+       target="_blank" rel="noopener noreferrer"
+       class="share-btn share-btn--x" aria-label="Share on X" title="Share on X">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.26 5.633 5.905-5.633zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+    </a>
+
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faileenkoneko.github.io%2Fblog%2Fbuilding-agi-in-your-basement%2F"
+       target="_blank" rel="noopener noreferrer"
+       class="share-btn share-btn--linkedin" aria-label="Share on LinkedIn" title="Share on LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+    </a>
+
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faileenkoneko.github.io%2Fblog%2Fbuilding-agi-in-your-basement%2F"
+       target="_blank" rel="noopener noreferrer"
+       class="share-btn share-btn--facebook" aria-label="Share on Facebook" title="Share on Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+    </a>
+
+    <a href="mailto:?subject=On%20Building%20AGI%20in%20Your%20Basement%20%28And%20Why%20You%20Probably%20Shouldn%27t%29&body=https%3A%2F%2Faileenkoneko.github.io%2Fblog%2Fbuilding-agi-in-your-basement%2F"
+       class="share-btn share-btn--email" aria-label="Share via email" title="Share via email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+    </a>
+
+    <button type="button" class="share-btn share-btn--copy"
+            data-url="https://aileenkoneko.github.io/blog/building-agi-in-your-basement/" data-label="Copy link" data-copied="Copied!"
+            aria-label="Copy link" title="Copy link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </svg>
+    </button>
+</div>
+
+    </footer>
+</article>
+
+<nav class="post-navigation" aria-label="Post navigation" data-pagefind-ignore>
+            <a href="/blog/fixing-ai-companions/" class="post-navigation__item">
+            <span class="post-navigation__label">← Previous</span>
+            <span class="post-navigation__title">Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language</span>
+        </a>
+                <div class="post-navigation__item post-navigation__item--next post-navigation__item--empty"></div>
+    </nav>
+
+
+<section class="related-posts" data-pagefind-ignore>
+    <h2 class="related-posts__heading">Related Posts</h2>
+    <div class="related-posts__grid">
+                    <div class="post-card-mini">
+    <div class="post-card-mini__body">
+        <a href="/blog/fixing-ai-companions/" class="post-card-mini__title">
+            Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language
+                    </a>
+        <span class="post-card-mini__meta">
+            <span class="meta-category">projects</span><span class="post-meta-sep">&bull;</span>Mar 25, 2026
+        </span>
+    </div>
+</div>
+
+            </div>
+</section>
+                </div>
+                <aside class="content-sidebar">
+                                        <div class="widget widget-search">
+    <h3 class="widget-title">Search</h3>
+    <form action="/search/" method="get" class="search-form">
+        <input type="search" name="q" placeholder="Search…"
+               class="form-control search-input" aria-label="Search">
+        <button type="submit" class="search-submit" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+    </form>
+</div>
+
+                                                            
+<div class="widget widget-recent-posts">
+    <h3 class="widget-title">Recent posts</h3>
+            <div class="post-card-mini">
+    <div class="post-card-mini__body">
+        <a href="/blog/building-agi-in-your-basement/" class="post-card-mini__title">
+            On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)
+                    </a>
+        <span class="post-card-mini__meta">
+            <span class="meta-category">opinion</span><span class="post-meta-sep">&bull;</span>Apr 01, 2026
+        </span>
+    </div>
+</div>
+
+            <div class="post-card-mini">
+    <div class="post-card-mini__body">
+        <a href="/blog/fixing-ai-companions/" class="post-card-mini__title">
+            Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language
+                    </a>
+        <span class="post-card-mini__meta">
+            <span class="meta-category">projects</span><span class="post-meta-sep">&bull;</span>Mar 25, 2026
+        </span>
+    </div>
+</div>
+
+    </div>
+
+<div class="widget widget-categories">
+    <h3 class="widget-title">Categories</h3>
+    <ul>
+                        <li>
+            <a href="/blog/opinion/">
+                opinion
+                <span class="count">1</span>
+            </a>
+        </li>
+                        <li>
+            <a href="/blog/projects/">
+                projects
+                <span class="count">1</span>
+            </a>
+        </li>
+            </ul>
+</div>
+
+<div class="widget widget-tags">
+    <h3 class="widget-title">Tags</h3>
+    <div class="tag-cloud">
+                        <a href="/tag/ai/" class="tag-link" data-count="2">
+            ai
+        </a>
+                        <a href="/tag/machine-learning/" class="tag-link" data-count="2">
+            machine-learning
+        </a>
+                        <a href="/tag/architecture/" class="tag-link" data-count="1">
+            architecture
+        </a>
+                        <a href="/tag/learning/" class="tag-link" data-count="1">
+            learning
+        </a>
+                        <a href="/tag/opinion/" class="tag-link" data-count="1">
+            opinion
+        </a>
+                        <a href="/tag/systems/" class="tag-link" data-count="1">
+            systems
+        </a>
+            </div>
+</div>
+
+
+                                    </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__inner">
+                <span>&copy; 2026 Aileen Koneko</span>
+                <a href="/privacy-policy/">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/code-copy-Pnh7u_-.js" defer></script>
+<script src="/assets/copy-link-BVnSqRK.js" defer></script>
+<script src="/assets/table-of-contents-O2StWJW.js" defer></script>
+
+    <div id="cookie-banner" class="cookie-banner is-hidden">
+    <div class="cookie-banner__inner">
+        <p class="cookie-banner__text">This site uses one functional cookie to remember your consent choice. <a href="/privacy-policy/">Privacy Policy</a></p>
+        <div class="cookie-banner__actions">
+            <button id="cookie-accept" class="cookie-banner__accept">Accept</button>
+            <button id="cookie-dismiss" class="cookie-banner__dismiss" aria-label="Dismiss">&times;</button>
+        </div>
+    </div>
+</div>
+
+    <script src="/assets/cookie-banner-ylUbcZo.js" defer></script>
+    <script src="/assets/nav-toggle-L28YJbh.js" defer></script>
+    
+</body>
+</html>

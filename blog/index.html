@@ -33,7 +33,7 @@
     <link rel="alternate" type="application/rss+xml" title="Aileen Koneko RSS" href="/feed/">
         
             
-<link rel="stylesheet" href="/assets/styles/app-5SSPEle.css">
+<link rel="stylesheet" href="/assets/styles/app-f9fyJBw.css">
 <script type="importmap">
 {
     "imports": {
@@ -63,11 +63,15 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     "url": "https://aileenkoneko.github.io/blog/",
     "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 1,
+        "numberOfItems": 2,
         "itemListElement": [
                         {
                 "@type": "ListItem",
                 "position": 1,
+                "url": "https://aileenkoneko.github.io/blog/building-agi-in-your-basement/"
+            },                        {
+                "@type": "ListItem",
+                "position": 2,
                 "url": "https://aileenkoneko.github.io/blog/fixing-ai-companions/"
             }                    ]
     }
@@ -97,7 +101,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <a href="/">Home</a>
     </li>
     <li class="nav-item nav-item--active">
-        <a href="/blog" aria-current="page">Blog</a>
+        <a href="/blog/" aria-current="page">Blog</a>
     </li>
     <li class="nav-item">
         <a href="/projects/">Projects</a>
@@ -156,7 +160,43 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
             <h1>Blog</h1>
     </header>
 
-                        <article class="post-card">
+    <div class="post-list">
+                                <article class="post-card layout-top post-card--featured">
+        <div class="post-card-image">
+        <a href="/blog/building-agi-in-your-basement/">
+            <img src="/media/building-agi-in-your-basement/featured.webp"
+     srcset="/media/building-agi-in-your-basement/featured-640w.webp 640w, /media/building-agi-in-your-basement/featured-960w.webp 960w, /media/building-agi-in-your-basement/featured.webp 1280w"
+     sizes="(max-width: 48em) 100vw, 600px"
+     alt="A lit PC on a desk in a basement"
+     width="1280"
+     height="720"
+     loading="eager"
+     fetchpriority="high"     >
+
+        </a>
+    </div>
+        <div class="post-card-body">
+                        <p class="post-card-meta">
+            <span class="meta-category">opinion</span>            &nbsp;&bull;&nbsp;            Apr 01, 2026                            <span class="post-card-badge">[PINNED]</span>
+                    </p>
+        <h2 class="post-card-title">
+            <a href="/blog/building-agi-in-your-basement/">On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)</a>
+        </h2>
+        <p class="post-card-excerpt">I built an AGI in my basement. It runs on a single RTX 3070, trains in a few hours, and shows emergent general intelligence across multiple domains. It learns from interaction, adapts to new tasks without retraining, and seems to develop internal rep…</p>
+        <footer class="post-card-footer">
+            <a href="/blog/building-agi-in-your-basement/" class="read-more">Read more &rarr;</a>
+                        <div class="post-tags">
+                                    <a href="/tag/ai/" class="tag">ai</a>
+                                    <a href="/tag/machine-learning/" class="tag">machine-learning</a>
+                                    <a href="/tag/systems/" class="tag">systems</a>
+                                    <a href="/tag/learning/" class="tag">learning</a>
+                                    <a href="/tag/opinion/" class="tag">opinion</a>
+                            </div>
+                    </footer>
+    </div>
+</article>
+
+                                        <article class="post-card layout-left">
         <div class="post-card-image">
         <a href="/blog/fixing-ai-companions/">
             <img src="/media/fixing-ai-companions/featured.webp"
@@ -165,8 +205,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
      alt="Abstract representation of a control system"
      width="1280"
      height="720"
-     loading="eager"
-     fetchpriority="high"     >
+     loading="lazy"
+          >
 
         </a>
     </div>
@@ -189,7 +229,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     </div>
 </article>
 
-            
+                </div>
+
             
                     </div>
                 <aside class="content-sidebar">
@@ -209,6 +250,17 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <h3 class="widget-title">Recent posts</h3>
             <div class="post-card-mini">
     <div class="post-card-mini__body">
+        <a href="/blog/building-agi-in-your-basement/" class="post-card-mini__title">
+            On Building AGI in Your Basement (And Why You Probably Shouldn&#039;t)
+                    </a>
+        <span class="post-card-mini__meta">
+            <span class="meta-category">opinion</span><span class="post-meta-sep">&bull;</span>Apr 01, 2026
+        </span>
+    </div>
+</div>
+
+            <div class="post-card-mini">
+    <div class="post-card-mini__body">
         <a href="/blog/fixing-ai-companions/" class="post-card-mini__title">
             Fixing AI Companions Led Me to Accidentally Build a PID Controller for Language
                     </a>
@@ -224,6 +276,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <h3 class="widget-title">Categories</h3>
     <ul>
                         <li>
+            <a href="/blog/opinion/">
+                opinion
+                <span class="count">1</span>
+            </a>
+        </li>
+                        <li>
             <a href="/blog/projects/">
                 projects
                 <span class="count">1</span>
@@ -235,14 +293,23 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <div class="widget widget-tags">
     <h3 class="widget-title">Tags</h3>
     <div class="tag-cloud">
-                        <a href="/tag/ai/" class="tag-link" data-count="1">
+                        <a href="/tag/ai/" class="tag-link" data-count="2">
             ai
+        </a>
+                        <a href="/tag/machine-learning/" class="tag-link" data-count="2">
+            machine-learning
         </a>
                         <a href="/tag/architecture/" class="tag-link" data-count="1">
             architecture
         </a>
-                        <a href="/tag/machine-learning/" class="tag-link" data-count="1">
-            machine-learning
+                        <a href="/tag/learning/" class="tag-link" data-count="1">
+            learning
+        </a>
+                        <a href="/tag/opinion/" class="tag-link" data-count="1">
+            opinion
+        </a>
+                        <a href="/tag/systems/" class="tag-link" data-count="1">
+            systems
         </a>
             </div>
 </div>
